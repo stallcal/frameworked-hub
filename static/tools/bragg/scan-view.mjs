@@ -1,5 +1,5 @@
 import {bragg,squareLatticeSpacing} from "./model.mjs";
-import {finitePlaneInterference,finitePlaneScan,predictedBraggOrders} from "./scan-model.mjs";
+import {finitePlaneInterference,finitePlaneScan,predictedBraggOrders,waveFields} from "./scan-model.mjs";
 const el=id=>document.getElementById(id);
 const num=id=>el(id).value.trim()===""?NaN:Number(el(id).value);
 const f=(v,n=2)=>Number(v).toFixed(n);
@@ -40,20 +40,24 @@ function plot(points,result,orders){
   svg.push('<text x="218" y="216" text-anchor="middle">Scattering angle, 2θ</text><text x="13" y="100" transform="rotate(-90 13 100)" text-anchor="middle">Relative response</text>');
   el("scanIntensity").innerHTML=svg.join("");
 }
-function vectors(result){
-  const scale=112/result.planes,ox=148,oy=148;
-  let x=ox,y=oy;
-  const out=['<circle cx="148" cy="148" r="112" fill="none" stroke="#ccd9e8" stroke-dasharray="4 5"/>','<path d="M26 148H270M148 26V270" stroke="#e0e8f0"/>'];
-  const segments=[], joints=[];
-  for(const p of result.phasors){
-    const nx=x+scale*p.real,ny=y-scale*p.imag;
-    segments.push('<path class="scan-contribution" d="M'+f(x)+' '+f(y)+'L'+f(nx)+' '+f(ny)+'" stroke="#084b9e" stroke-width="2.5" marker-end="url(#scanVectorTip)" fill="none"/>');
-    joints.push('<circle class="scan-joint" cx="'+f(nx)+'" cy="'+f(ny)+'" r="1.8" fill="white" stroke="#084b9e" stroke-width="1"/>');
-    x=nx;y=ny;
+function waves(result){
+  const rows=[
+    {key:"first",label:"Plane 1",base:38,color:"#084b9e"},
+    {key:"second",label:"Plane 2",base:92,color:"#084b9e",dash:' stroke-dasharray="5 3"'},
+    {key:"combined",label:"Combined wave · all "+result.planes+" planes",base:146,color:"#9e382e"}
+  ];
+  const out=[];
+  for(const row of rows){
+    out.push('<rect x="8" y="'+(row.base-20)+'" width="304" height="40" rx="3" fill="'+(row.key==="combined"?"#fdf3f0":"#edf3fb")+'"/>');
+    out.push('<text x="12" y="'+(row.base-23)+'" font-size="13" font-weight="700" fill="#1c3049">'+row.label+'</text>');
+    out.push('<path d="M12 '+row.base+'H308" stroke="#a7b6c7" stroke-dasharray="3 4" fill="none"/>');
+    const path=Array.from({length:161},(_,i)=>{
+      const t=4*Math.PI*i/160;
+      return (i?"L":"M")+f(12+296*i/160)+" "+f(row.base-17*waveFields(result,t)[row.key]);
+    }).join(" ");
+    out.push('<path class="scan-wave-trace scan-wave-'+row.key+'" d="'+path+'" stroke="'+row.color+'"'+(row.dash||"")+' stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>');
   }
-  out.unshift('<defs><marker id="scanVectorTip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#084b9e"/></marker></defs>');
-  out.push('<path class="scan-resultant" d="M148 148L'+f(x)+' '+f(y)+'" stroke="#9e382e" stroke-width="6" stroke-dasharray="6 4" fill="none"/>',...segments,...joints,'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="4" fill="#9e382e"/><circle cx="148" cy="148" r="3" fill="#1c3049"/>');
-  el("scanPhasors").innerHTML=out.join("");
+  el("scanWaves").innerHTML=out.join("");
 }
 function render(){
   try{
@@ -71,7 +75,7 @@ function render(){
       selector.value=String(peaks.some(p=>p.order===prior)?prior:peaks[0]?.order??"");
       choicesKey=nextChoices;
     }
-    selector.disabled=el("scanSnap").disabled=!peaks.length;
+    selector.disabled=el("scanSnap").disabled=el("scanWaveSnap").disabled=!peaks.length;
     if(initializeNearPeak){
       // Start just below a reinforcement maximum so varying N has a visible effect.
       // If no positive order exists, use a fractional phase within the scan instead.
@@ -83,27 +87,27 @@ function render(){
       selected=(peaks.find(p=>p.order===Number(selector.value))??peaks[0]).twoTheta;
     }
     // Do not write to a slider if it already holds the current value: this preserves dragging.
-    for(const id of ["scanTwoTheta","scanVectorAngle"]){
+    for(const id of ["scanTwoTheta","scanWaveAngle"]){
       if(Number(el(id).value)!==selected)el(id).value=String(selected);
     }
     const r=finitePlaneInterference({...c,twoTheta:selected});
-    el("scanAngleValue").textContent=el("scanVectorAngleValue").textContent=f(selected,3)+"°";
-    el("scanPlanesValue").textContent=String(c.planes);
+    el("scanAngleValue").textContent=el("scanWaveAngleValue").textContent=f(selected,3)+"°";
+    el("scanPlanesValue").textContent=el("scanWaveCount").textContent=String(c.planes);
     el("scanResponse").textContent=f(r.normalizedIntensity*100,2)+"%";
     el("scanContext").textContent="d = "+f(c.spacing,3)+" Å · λ = "+f(c.wavelength,4)+" Å · adjacent path difference = "+f(r.cycles,4)+"λ";
     const phaseDegrees=360*(r.cycles-Math.round(r.cycles));
     el("scanPhaseValue").textContent=f(phaseDegrees,1)+"°";
-    el("scanObservation").textContent=Math.abs(phaseDegrees)<1e-8?"All contributions align. Adding planes increases the unnormalized amplitude, but this normalized response remains 100%. Move the angle slightly to see the difference.":r.normalizedIntensity>0.99?"The contributions nearly align and reinforce.":r.normalizedIntensity<0.01?"The contributions nearly cancel.":"The contributions partially reinforce or cancel.";
+    el("scanObservation").textContent=Math.abs(phaseDegrees)<1e-8?"All waves align. The combined wave has maximum normalized amplitude, so the normalized response remains 100%. Move the angle slightly to see the waves shift.":r.normalizedIntensity>0.99?"The contributions nearly align and reinforce.":r.normalizedIntensity<0.01?"The waves nearly cancel: the combined wave is almost flat.":"The waves are out of step, so the combined wave is smaller.";
     el("scanPlaneDots").innerHTML=Array.from({length:c.planes},()=>'<span class="scan-plane-dot"></span>').join("");
     el("scanPeakNote").textContent=peaks.length?peaks.length+" positive-order Bragg positions in the displayed range.":"No positive-order Bragg position in this range; 0° is forward scattering.";
     el("scanError").textContent="";el("scanPanels").hidden=false;
-    plot(curve,r,peaks);vectors(r);
+    plot(curve,r,peaks);waves(r);
   }catch(e){
     key="";el("scanError").textContent=e.message;el("scanPanels").hidden=true;
-    el("scanPeakSelect").disabled=el("scanSnap").disabled=true;
+    el("scanPeakSelect").disabled=el("scanSnap").disabled=el("scanWaveSnap").disabled=true;
   }
 }
-for(const id of ["scanTwoTheta","scanVectorAngle"]){
+for(const id of ["scanTwoTheta","scanWaveAngle"]){
   const changeAngle=()=>{selected=Number(el(id).value);follow=false;render();};
   el(id).addEventListener("input",changeAngle);
   el(id).addEventListener("change",changeAngle);
@@ -113,7 +117,7 @@ const changePlanes=()=>{follow=false;render();};
 el("scanPlanes").addEventListener("input",changePlanes);
 el("scanPlanes").addEventListener("change",changePlanes);
 el("scanPeakSelect").addEventListener("change",()=>{follow=false;});
-el("scanSnap").addEventListener("click",()=>{if(peaks.length){follow=true;render();}});
+for(const id of ["scanSnap","scanWaveSnap"])el(id).addEventListener("click",()=>{if(peaks.length){follow=true;render();}});
 for(const id of ["latticeA","latticeSlider","planeFamily","wavelength","preset","mode","value","order","spacing-slider"]){
   el(id).addEventListener("input",render);el(id).addEventListener("change",render);
 }

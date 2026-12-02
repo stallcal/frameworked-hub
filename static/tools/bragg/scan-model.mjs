@@ -77,3 +77,13 @@ export function finitePlaneScan({spacing,wavelength,planes=DEFAULT_PLANE_COUNT}=
   return [...angles].filter(a=>a>=0&&a<=120).sort((a,b)=>a-b)
     .map(twoTheta=>finitePlaneInterference({spacing,wavelength,twoTheta,planes}));
 }
+
+// Instantaneous field as a function of a common phase coordinate (not distance).
+// The mean field is the sum of all N equal-amplitude contributions divided by N.
+// Its peak amplitude is sqrt(normalizedIntensity).
+export function waveFields(result, phase) {
+  const s=Math.sin(phase), c=Math.cos(phase);
+  const field=p=>p.real*s+p.imag*c;
+  return {first:field(result.phasors[0]),second:field(result.phasors[1]),
+    combined:(result.real*s+result.imaginary*c)/result.planes};
+}

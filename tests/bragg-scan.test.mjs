@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {finitePlaneInterference,finitePlaneScan,predictedBraggOrders} from "../static/tools/bragg/scan-model.mjs";
+import {finitePlaneInterference,finitePlaneScan,predictedBraggOrders,waveFields} from "../static/tools/bragg/scan-model.mjs";
 const spacing=4,wavelength=1.5406;
 const angle=c=>360/Math.PI*Math.asin(c*wavelength/(2*spacing));
 const response=(c,planes=8)=>finitePlaneInterference({spacing,wavelength,planes,twoTheta:angle(c)}).normalizedIntensity;
@@ -31,7 +31,7 @@ test("unresolvable ratios and invalid inputs are rejected rather than aliased",(
 });
 test("scan is a separate section; existing UI and scientific scope remain",()=>{
   const h=readFileSync(new URL("../static/tools/bragg/index.html",import.meta.url),"utf8");
-  for(const id of ["geometry","latticeSlider","advancedPanel","interferenceLesson","scanTwoTheta","scanPlanes","scanIntensity","scanPhasors","scanSnap"]) assert.ok(h.includes('id="'+id+'"'),id);
+  for(const id of ["geometry","latticeSlider","advancedPanel","interferenceLesson","scanTwoTheta","scanPlanes","scanIntensity","scanWaves","scanSnap"]) assert.ok(h.includes('id="'+id+'"'),id);
   assert.match(h,/not an experimental PXRD pattern/);
   assert.match(h,/step="any" value="22.2"/);
 });
@@ -45,15 +45,17 @@ test("scan follows calculator conditions but does not change calculator readouts
     await import("../static/tools/bragg/scan-view.mjs");
     assert.ok(Number.parseFloat(el("scanResponse").textContent)<100);
     assert.ok(Math.abs(Number(el("scanTwoTheta").value)-angle(.96))<1e-10);
-    assert.equal(el("scanTwoTheta").value,el("scanVectorAngle").value);
-    const initialVectors=el("scanPhasors").innerHTML;
+    assert.equal(el("scanTwoTheta").value,el("scanWaveAngle").value);
+    const initialWaves=el("scanWaves").innerHTML;
     const initialResponse=el("scanResponse").textContent;
     el("scanPlanes").value="12";fire("scanPlanes","input");
-    assert.notEqual(el("scanPhasors").innerHTML,initialVectors);
+    assert.notEqual(el("scanWaves").innerHTML,initialWaves);
     assert.notEqual(el("scanResponse").textContent,initialResponse);
-    assert.equal((el("scanPhasors").innerHTML.match(/class="scan-contribution"/g)||[]).length,12);
+    assert.equal((el("scanWaves").innerHTML.match(/class="scan-wave-trace /g)||[]).length,3);
+    assert.match(el("scanWaves").innerHTML,/Combined wave · all 12 planes/);
+    assert.equal(el("scanWaveCount").textContent,"12");
     assert.equal((el("scanPlaneDots").innerHTML.match(/scan-plane-dot/g)||[]).length,12);
-    el("scanVectorAngle").value="32";fire("scanVectorAngle","change");
+    el("scanWaveAngle").value="32";fire("scanWaveAngle","change");
     assert.equal(el("scanTwoTheta").value,"32");
     assert.equal(el("scanAngleValue").textContent,"32.000°");
     el("scanTwoTheta").value="45";fire("scanTwoTheta","input");
@@ -63,17 +65,33 @@ test("scan follows calculator conditions but does not change calculator readouts
     assert.equal(el("scanPlanesValue").textContent,"20");
     el("latticeA").value="5";fire("latticeA","input");
     assert.equal(el("scanAngleValue").textContent,"45.000°");
-    el("scanPeakSelect").value="2";fire("scanPeakSelect","change");fire("scanSnap","click");
+    el("scanPeakSelect").value="2";fire("scanPeakSelect","change");fire("scanWaveSnap","click");
     assert.equal(el("scanResponse").textContent,"100.00%");
     const snapped=el("scanTwoTheta").value;
     el("scanPlanes").value="2";fire("scanPlanes","change");
     assert.equal(el("scanTwoTheta").value,snapped);
     assert.equal(el("scanResponse").textContent,"100.00%");
-    assert.equal((el("scanPhasors").innerHTML.match(/class="scan-contribution"/g)||[]).length,2);
+    assert.match(el("scanWaves").innerHTML,/Combined wave · all 2 planes/);
     assert.match(el("scanObservation").textContent,/normalized response remains 100%/);
     el("wavelength").value="20";fire("wavelength","input");
     assert.equal(el("scanPanels").hidden,false);assert.equal(el("scanSnap").disabled,true);
     el("wavelength").value=".001";fire("wavelength","input");
     assert.equal(el("scanPanels").hidden,true);
   }finally{delete globalThis.document}
+});
+
+test("combined wave is the mean of every plane and its amplitude matches intensity",()=>{
+  for(const planes of [2,3,8,20])for(const cycles of [.5,.96,1,1.125]){
+    const r=finitePlaneInterference({spacing,wavelength,planes,twoTheta:angle(cycles)});
+    for(const t of [0,.31,Math.PI/2,2.1]){
+      const w=waveFields(r,t);
+      const expected=r.phasors.reduce((sum,p)=>sum+p.real*Math.sin(t)+p.imaginary*Math.cos(t),0)/planes;
+      assert.ok(Math.abs(w.combined-expected)<1e-12);
+      assert.ok(Math.abs(w.first-Math.sin(t))<1e-12);
+    }
+    const sin=waveFields(r,Math.PI/2).combined,cos=waveFields(r,0).combined;
+    assert.ok(Math.abs(sin*sin+cos*cos-r.normalizedIntensity)<1e-12);
+  }
+  const r=finitePlaneInterference({spacing,wavelength,planes:2,twoTheta:angle(.5)});
+  assert.ok(Math.abs(waveFields(r,Math.PI/2).combined)<1e-12);
 });
