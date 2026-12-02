@@ -11,7 +11,10 @@
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="/css/math.css" />
     <link rel="stylesheet" href="/css/frameworked-standalone-header.css" />
+    <link rel="stylesheet" href="/css/frameworked-tool-related.css" />
+    <link rel="stylesheet" href="./scan.css" />
     <script type="module" src="./app.mjs"></script>
+    <script type="module" src="./scan-view.mjs"></script>
   </head>
   <body class="bragg-compact">
     <a class="skip" href="#main">Skip to tool</a>
@@ -23,9 +26,8 @@
         </a>
         <nav class="fw-site-nav" aria-label="Main navigation">
           <a href="/">Home</a>
-          <a href="/articles/">Articles</a>
-          <a href="/explore/">Explore</a>
           <a href="/tools/" aria-current="page">Tools</a>
+          <a href="/explore/">Explore</a>
           <a href="/about/">About</a>
         </nav>
       </header>
@@ -156,6 +158,48 @@
             </div>
           </section>
         </div>
+        <section class="finite-scan" aria-labelledby="finite-scan-title">
+          <p class="eyebrow">INTERACTIVE EXPERIMENT / ONE PLANE FAMILY</p>
+          <h2 id="finite-scan-title">Why do diffraction peaks appear?</h2>
+          <p>Change the scattering angle and watch the waves shift. Can you find an angle where the combined wave becomes almost flat?</p>
+          <p id="scanError" role="alert"></p>
+          <div id="scanPanels">
+            <p id="scanContext" class="scan-context"></p>
+            <div class="scan-grid">
+              <div class="scan-card">
+                <label for="scanTwoTheta">Scattering angle, 2θ <output id="scanAngleValue" for="scanTwoTheta">22.200°</output></label>
+                <input type="range" id="scanTwoTheta" min="0" max="120" step="any" value="22.2">
+                <div class="scan-plot"><svg id="scanIntensity" width="400" height="224" viewBox="0 0 400 224" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Normalized interference response versus scattering angle"></svg></div>
+                <p class="scan-legend"><span class="scan-key blue"></span> Model response <span class="scan-key green"></span> Bragg positions <span class="scan-key red"></span> Selected angle</p>
+                <div class="scan-jump"><label for="scanPeakSelect">Bragg order</label><select id="scanPeakSelect"></select><button type="button" id="scanSnap">Snap to Bragg angle</button></div>
+                <p id="scanPeakNote" class="scan-context"></p>
+              </div>
+              <div class="scan-card">
+                <h3>How do the waves add?</h3>
+                <div class="scan-wave-stage">
+                  <div class="scan-wave-graphic">
+                    <svg id="scanWaves" width="320" height="180" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="First two scattered waves and the combined normalized wave from all selected planes"></svg>
+                  </div>
+                  <div class="scan-wave-controls">
+                    <label for="scanWaveAngle">Scattering angle, 2θ <output id="scanWaveAngleValue" for="scanWaveAngle">—</output></label>
+                    <input type="range" id="scanWaveAngle" min="0" max="120" step="any" value="22.2">
+                    <label for="scanPlanes">Number of planes <output id="scanPlanesValue" for="scanPlanes">8</output></label>
+                    <input type="range" id="scanPlanes" min="2" max="20" step="1" value="8">
+                    <div id="scanPlaneDots" class="scan-plane-dots" aria-hidden="true"></div>
+                    <p class="scan-context scan-phase-readout">Phase shift between planes: <strong id="scanPhaseValue">—</strong></p>
+                    <button type="button" class="scan-wave-snap" id="scanWaveSnap">Snap to Bragg angle</button>
+                  </div>
+                </div>
+                <p class="scan-context">The first two waves are shown separately. The bottom trace combines all <strong id="scanWaveCount">8</strong> planes.</p>
+                <p>Relative intensity: <strong id="scanResponse">—</strong></p>
+                <p id="scanObservation"></p>
+              </div>
+            </div>
+          </div>
+          <p>At a Bragg angle, waves from neighboring planes arrive in phase. Away from that angle, their peaks and troughs shift relative to one another. More planes generally make the intensity maxima narrower. The combined wave is divided by the number of planes so all traces use the same amplitude scale; its squared peak amplitude gives the relative intensity.</p>
+          <details><summary>Model assumptions and limits</summary><p>This is normalized interference from a finite stack of equally spaced, identical planes, not an experimental PXRD pattern. It does not predict atomic structure factors, systematic absences, texture, or instrumental broadening. The 0° maximum is forward scattering, not a positive-order reflection. The scan uses the plane spacing and wavelength from the calculator above; its selected angle does not change the calculator's predicted Bragg angle.</p></details>
+          <noscript>Enable JavaScript to explore the finite-plane interference model.</noscript>
+        </section>
         <details class="bragg-optional bragg-theory">
           <summary>How does Bragg's law work?</summary>
           <div class="bragg-optional-body">
@@ -206,11 +250,15 @@
           <p><strong>Measurements:</strong> wavelength presets are rounded values; detector calibration, instrumental effects and uncertainty propagation are not included. Here q = 4πsinθ/λ = 2πn/d, with q in Å⁻¹.</p>
           <p>Reference: <a href="https://dictionary.iucr.org/Bragg%27s_law">IUCr Online Dictionary of Crystallography — Bragg's law</a>.</p>
         </details>
+        <nav class="tool-related" aria-label="Continue exploring">
+          <h2>Continue exploring.</h2>
+          <div class="tool-related-links"><a href="/tools/scherrer/"><strong>Scherrer Calculator</strong><span>Move from diffraction angles to estimating coherent domain size.</span><span class="tool-related-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+        </nav>
       </main>
       <footer>
         <a href="/"
           >Exploring chemistry, one building block at a time.</a
-        ><span>Runs locally in your browser · No file uploads</span>
+        ><span>Runs locally in your browser · No file uploads · <a href="/articles/">Articles</a></span>
       </footer>
     </div>
   </body>
