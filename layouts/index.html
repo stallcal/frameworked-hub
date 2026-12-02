@@ -1,7 +1,6 @@
 {{ define "main" }}
 <section class="fw-neo-hero" aria-labelledby="hero-title">
   <div class="fw-neo-hero-copy">
-    <p class="design-eyebrow"><span class="mini-rule" aria-hidden="true"></span> EXPLORING CHEMISTRY / FRAMEWORKED</p>
     <h1 id="hero-title">A closer look at<br> what matter<br> <span>can become.</span></h1>
     <p class="fw-neo-hero-deck">Interactive explorers, visual explanations, and curated resources for chemistry, materials, and the environment.</p>
     <div class="fw-neo-hero-actions">
@@ -16,7 +15,6 @@
     {{ else }}
     <img src="{{ "/images/frameworked-hero-png.png" | relURL }}" alt="" width="360" height="500" decoding="async" fetchpriority="high">
     {{ end }}
-    <span class="fw-neo-art-caption">FRAMEWORKED / A BUILDING-BLOCK MOTIF</span>
   </div>
 </section>
 
@@ -47,7 +45,6 @@
         </svg>
       </span>
       <span class="fw-feature-copy">
-        <span class="fw-feature-eyebrow">01 / DIFFRACTION</span>
         <strong>Bragg explorer</strong>
         <span class="fw-feature-description">Scan diffraction angles to see where an idealized plane stack reinforces scattered waves.</span>
         <span class="fw-feature-open">Open explorer <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></span>
@@ -65,7 +62,6 @@
         </svg>
       </span>
       <span class="fw-feature-copy">
-        <span class="fw-feature-eyebrow">02 / WAVES</span>
         <strong>Wave interference</strong>
         <span class="fw-feature-description">Change the phase difference between coherent waves and watch their resultant change.</span>
         <span class="fw-feature-open">Open explorer <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></span>
@@ -86,7 +82,6 @@
         </svg>
       </span>
       <span class="fw-feature-copy">
-        <span class="fw-feature-eyebrow">02 / SPECTROSCOPY</span>
         <strong>Molecular normal modes</strong>
         <span class="fw-feature-description">Animate molecular vibrations and explore mode counting and IR/Raman activity.</span>
         <span class="fw-feature-open">Open explorer <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></span>
