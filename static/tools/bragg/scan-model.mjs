@@ -83,7 +83,7 @@ export function finitePlaneScan({spacing,wavelength,planes=DEFAULT_PLANE_COUNT}=
 // Its peak amplitude is sqrt(normalizedIntensity).
 export function waveFields(result, phase) {
   const s=Math.sin(phase), c=Math.cos(phase);
-  const field=p=>p.real*s+p.imag*c;
+  const field=p=>p.real*s+p.imaginary*c;
   return {first:field(result.phasors[0]),second:field(result.phasors[1]),
     combined:(result.real*s+result.imaginary*c)/result.planes};
 }
