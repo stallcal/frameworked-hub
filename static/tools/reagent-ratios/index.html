@@ -6,25 +6,32 @@
   <meta name="description" content="Calculate reagent masses and molar amounts from a chosen feed ratio and one known quantity. A free, general-purpose chemistry tool from Frameworked." />
   <title>Reagent ratio calculator · Frameworked</title>
   <link rel="stylesheet" href="./style.css" /><link rel="stylesheet" href="/css/math.css" /><link rel="stylesheet" href="/css/frameworked-tool-related.css" />
+  <link rel="stylesheet" href="/css/frameworked-standalone-header.css" />
+  <link rel="stylesheet" href="/css/frameworked-tool-polish.css" />
   <script type="module" src="./app.mjs"></script>
 </head>
-<body>
+<body class="fw-ratios">
   <a class="skip-link" href="#calculator">Skip to calculator</a>
   <div class="page">
-    <header class="site-header">
-      <a class="brand" href="/">Frameworked<span>.</span></a>
-      <nav aria-label="Site navigation"><a href="/">Home</a><a href="/tools/" aria-current="page">Tools</a><a href="/explore/">Explore</a><a href="/about/">About</a></nav>
-    </header>
+    <header class="fw-site-header">
+  <a class="fw-site-brand" href="/" aria-label="Frameworked home">
+    <img src="/images/frameworked-mark.png" alt="" width="48" height="48">
+    <span class="fw-brand-text"><strong>Frameworked<span class="fw-brand-period">.</span></strong><small>Exploring chemistry, one building block at a time.</small></span>
+  </a>
+  <nav class="fw-primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/tools/" aria-current="page">Tools</a><a href="/explore/">Explore</a><a href="/about/">About</a></nav>
+  <details class="fw-mobile-menu">
+    <summary aria-label="Open navigation"><span>Menu</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+    <nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/tools/" aria-current="page">Tools</a><a href="/explore/">Explore</a><a href="/about/">About</a></nav>
+  </details>
+</header>
     <main>
       <section class="page-intro" aria-labelledby="page-title">
-        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> THE WORKBENCH / QUANTITATIVE CHEMISTRY</p>
         <div class="intro-layout">
           <div>
             <h1 id="page-title">Reagent ratio<br><em>calculator.</em></h1>
             <p class="intro-copy">Set the molar proportions. Enter one known amount. Calculate the quantities for every other reagent—without manually scaling a recipe.</p>
           </div>
           <div class="intro-diagram" aria-label="Illustration of three differently sized reagent proportions">
-            <span class="diagram-overline">01 — THE IDEA</span>
             <div class="proportion-art" aria-hidden="true">
               <div class="proportion-column">
                 <span class="proportion-value">1</span>
@@ -50,7 +57,7 @@
       <div class="workspace" id="calculator">
         <section class="entry-panel" aria-labelledby="entry-title">
           <div class="panel-heading">
-            <div><p class="eyebrow">STEP 01 / REAGENTS</p><h2 id="entry-title">Build your ratio.</h2></div>
+            <div><h2 id="entry-title">Build your ratio.</h2></div>
             <span class="small-index" id="reagentCount">2 REAGENTS</span>
           </div>
           <p class="panel-description">Give each reagent a molar mass and a relative number of moles. Names are optional. Start with two; add up to six.</p>
@@ -60,7 +67,7 @@
 
           <div class="reference-section" aria-labelledby="reference-title">
             <div class="panel-heading reference-heading">
-              <div><p class="eyebrow">STEP 02 / KNOWN QUANTITY</p><h2 id="reference-title">Choose your starting point.</h2></div>
+              <div><h2 id="reference-title">Choose your starting point.</h2></div>
             </div>
             <p class="panel-description">Specify how much of one reagent you have or want to use. The other masses and mole amounts follow the entered proportions.</p>
             <div class="reference-fields">
@@ -89,7 +96,6 @@
         <aside class="output-panel" aria-labelledby="output-title">
           <div class="output-top">
             <div>
-              <p class="eyebrow">LIVE / RESULTS</p>
               <h2 id="output-title">Calculated amounts.</h2>
             </div>
             <span class="live-indicator"><span aria-hidden="true"></span> LIVE</span>
@@ -116,7 +122,6 @@
 
       <section class="method-section" aria-labelledby="method-title">
         <div>
-          <p class="eyebrow">UNDER THE HOOD / THE CHEMISTRY</p>
           <h2 id="method-title">One basis. Any proportion.</h2>
           <p>The calculation first converts the known quantity into millimoles. It then multiplies that amount by the ratio of molar equivalents and converts the result back to mass.</p>
         </div>

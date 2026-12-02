@@ -1,100 +1,207 @@
-/* Frameworked standalone-tool navigation.
- * Keep static explorers visually aligned with the Hugo site's shared header.
- * Scoped selectors avoid changing scientific figures, sliders and controls.
- */
+/* Shared visual treatment for the three static calculators.
+   Match the Hugo header while isolating calculator-specific CSS. */
 .bragg-compact .shell { padding-top: 0; }
-.bragg-compact .fw-site-header {
-  position: relative;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  min-height: 92px;
-  padding: 0;
-  gap: 28px;
-  border: 0;
-  border-bottom: 1px solid #c8d6e5;
-  background: transparent;
+.fw-site-header {
+  --navy:#1c3049; --red:#9e382e; --blue:#084b9e; --paper:#f7f9fc;
+  border:0; border-top:1px solid #084b9e; background:transparent;
+  width:100%; height:auto; box-sizing:border-box;
 }
-.bragg-compact .fw-site-brand {
+.fw-site-header * { box-sizing:border-box; }
+.fw-site-header .fw-brand-period { color:#9e382e; }
+.fw-site-header .fw-brand-text strong { white-space:nowrap; }
+.fw-site-header .fw-site-brand { max-width:100%; }
+.fw-site-header .fw-mobile-menu summary { white-space:nowrap; }
+.fw-site-header nav a:focus-visible,.fw-site-header .fw-site-brand:focus-visible {outline:3px solid #084b9e;outline-offset:4px;}
+.fw-standalone-header-shell { padding-top:0; }
+/* Frameworked header exploration — sitewide, isolated under .fw-site-header.
+   Extends the existing neobrutalist design tokens, without modifying tools or articles. */
+.fw-site-header {
+  min-height: 94px;
+  padding: 13px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 2.5vw, 38px);
+  border-bottom: 2px solid var(--fw-neo-stroke, #1C3049);
+  position: relative;
+  z-index: 20;
+}
+.fw-site-header .fw-site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  white-space: nowrap;
-  color: #084b9e;
-  font: 700 clamp(23px, 2vw, 30px)/1 Libron, Georgia, serif;
-  letter-spacing: -.06em;
+  flex: 0 1 auto;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+  color: var(--navy);
   text-decoration: none;
 }
-.bragg-compact .fw-site-brand img {
+.fw-site-header .fw-site-brand img {
   display: block;
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
+  width: clamp(40px, 4.5vw, 52px);
+  height: clamp(40px, 4.5vw, 52px);
   flex: none;
+  object-fit: contain;
 }
-.bragg-compact .fw-brand-period { color: #9e382e; }
-.bragg-compact .fw-site-nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+.fw-site-header .fw-brand-text {
   display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+.fw-site-header .fw-brand-text strong {
+  color: var(--navy);
+  font: 700 clamp(26px, 2.65vw, 38px)/1.04 'Libron', Georgia, serif;
+  letter-spacing: -.052em;
+}
+.fw-site-header .fw-brand-text small {
+  color: var(--navy);
+  font: 700 10px/1.25 'Courier New', monospace;
+  letter-spacing: .025em;
+}
+.fw-site-header .fw-primary-nav {
+  display: flex;
+  position: static;
+  left: auto;
+  top: auto;
+  transform: none;
+  margin: 0 0 0 auto;
   align-items: center;
+  justify-content: flex-end;
+  gap: clamp(7px, 1vw, 15px);
+  overflow: visible;
+  width: auto;
   flex-wrap: nowrap;
-  gap: clamp(20px, 2.4vw, 38px);
 }
-.bragg-compact .fw-site-nav a {
+.fw-site-header .fw-primary-nav a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   position: relative;
-  display: inline-block;
-  padding: 34px 1px 32px;
-  color: #1c3049;
+  padding: 10px 12px;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  font: 700 clamp(14px, 1.15vw, 17px)/1.2 'Libron', Georgia, serif;
   text-decoration: none;
+  color: var(--navy);
   white-space: nowrap;
-  font: 700 15px/1.5 Libron, Georgia, serif;
+  transition: background-color .14s ease, box-shadow .14s ease, transform .14s ease;
 }
-.bragg-compact .fw-site-nav a:hover,
-.bragg-compact .fw-site-nav a[aria-current] { color: #084b9e; }
-.bragg-compact .fw-site-nav a[aria-current]::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  border-bottom: 2px solid #9e382e;
+.fw-site-header .fw-primary-nav a[aria-current],
+.fw-site-header .fw-primary-nav a[aria-current="location"] {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
 }
-.bragg-compact .fw-site-header a:focus-visible {
-  outline: 3px solid #084b9e;
-  outline-offset: 5px;
+.fw-site-header .fw-primary-nav a[aria-current]::after { display:none; }
+@media (hover:hover) {
+  .fw-site-header .fw-primary-nav a:not([aria-current]):hover {
+    color: var(--blue);
+    background: #eaf1f9;
+    border-color: var(--navy);
+    box-shadow: 3px 3px 0 var(--navy);
+  }
 }
-@media (max-width: 1150px) {
-  .bragg-compact .fw-site-nav {
-    position: static;
-    left: auto;
-    transform: none;
+.fw-site-header .fw-mobile-menu { display:none; }
+@media (max-width: 1210px) {
+  .fw-site-header .fw-brand-text small { display:none; }
+}
+@media (max-width: 900px) {
+  .fw-site-header {
+    min-height: 70px;
+    padding: 10px 0 12px;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .fw-site-header .fw-site-brand { margin: 0; }
+  .fw-site-header .fw-brand-text strong { font-size: clamp(23px, 4.7vw, 33px); }
+  .fw-site-header > .fw-primary-nav { display:none; }
+  .fw-site-header .fw-mobile-menu {
+    display: block;
+    position: relative;
     margin-left: auto;
-    gap: 27px;
+    flex: none;
   }
-}
-@media (max-width: 850px) {
-  .bragg-compact .fw-site-header {
-    flex-wrap: wrap;
-    gap: 5px 20px;
-    padding: 18px 0 0;
-    min-height: 0;
+  .fw-site-header .fw-mobile-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    cursor: pointer;
+    background: #fff;
+    border: 2px solid var(--navy);
+    box-shadow: 3px 3px 0 var(--navy);
+    color: var(--navy);
+    border-radius: 2px;
+    padding: 9px 10px;
+    font: 700 14px/1.15 system-ui, sans-serif;
   }
-  .bragg-compact .fw-site-brand { margin-bottom: 12px; }
-  .bragg-compact .fw-site-nav {
-    width: 100%;
+  .fw-site-header .fw-mobile-menu summary::-webkit-details-marker { display:none; }
+  .fw-site-header .fw-mobile-menu[open] summary { background: var(--red); color: white; }
+  .fw-site-header .fw-mobile-menu summary:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 5px;
+  }
+  .fw-site-header .fw-mobile-menu nav {
+    position: absolute;
+    right: 0;
+    left: auto;
+    top: calc(100% + 9px);
+    z-index: 60;
+    transform: none;
+    margin: 0;
+    width: min(295px, calc(100vw - 36px));
+    display: flex;
+    flex-direction: column;
     justify-content: flex-start;
-    gap: 32px;
-    overflow-x: auto;
-    margin-left: 0;
-    scrollbar-width: thin;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 13px;
+    border: 2px solid var(--navy);
+    box-shadow: 6px 6px 0 var(--navy);
+    border-radius: 3px;
+    background: var(--paper);
+    overflow: visible;
   }
-  .bragg-compact .fw-site-nav a { padding: 9px 0 15px; }
+  .fw-site-header .fw-mobile-menu nav a {
+    display: block;
+    padding: 10px 13px;
+    color: var(--navy);
+    text-decoration: none;
+    font: 700 18px/1.2 'Libron', Georgia, serif;
+    border: 2px solid var(--navy);
+    background: #fff;
+    box-shadow: 2px 2px 0 var(--navy);
+  }
+  .fw-site-header .fw-mobile-menu nav a[aria-current] {
+    color: #fff;
+    background: var(--red);
+  }
+  .fw-site-header .fw-mobile-menu nav a:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .fw-site-header .fw-mobile-menu nav a[aria-current]::after { display:none; }
 }
-@media (max-width: 520px) {
-  .bragg-compact .fw-site-brand { font-size: 25px; }
-  .bragg-compact .fw-site-brand img { width: 29px; height: 29px; }
-  .bragg-compact .fw-site-nav { gap: 22px; }
-  .bragg-compact .fw-site-nav a { font-size: 15px; }
+@media(max-width: 390px) {
+  .fw-site-header .fw-brand-text strong { font-size: 22px; }
+  .fw-site-header .fw-site-brand img { width: 36px; height:36px; }
+  .fw-site-header .fw-mobile-menu summary { padding: 8px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-site-header .fw-primary-nav a { transition: none; }
+}
+
+/* Explicitly reset inherited styles from calculator header/button rules. */
+.fw-site-header .fw-primary-nav a:last-child { display:inline-flex; }
+.fw-site-header .fw-mobile-menu summary svg { display:block; flex:none; }
+.fw-site-header .fw-mobile-menu nav a:last-child { display:block; }
+@media(max-width:390px) {
+  .fw-site-header .fw-site-brand {gap:7px;}
+  .fw-site-header .fw-brand-text strong {font-size:clamp(18px,5.5vw,22px);}
+  .fw-site-header .fw-site-brand img {width:30px;height:30px;}
+  .fw-site-header .fw-mobile-menu summary span {font-size:12px;}
 }

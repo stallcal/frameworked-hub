@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'layouts/about/**'
+      - 'layouts/tools/**'
+      - 'static/tools/**'
+      - 'static/css/frameworked-*.css'
+      - 'assets/css/neo-sitewide-extensions.css'
       - 'assets/css/about-neo-refresh.css'
       - 'tests/about-responsive.browser.mjs'
       - '.github/workflows/editorial-polish.yml'

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/css/frameworked-standalone-header.css" />
     <link rel="stylesheet" href="/css/frameworked-tool-related.css" />
     <link rel="stylesheet" href="./scan.css" />
+    <link rel="stylesheet" href="/css/frameworked-tool-polish.css" />
     <script type="module" src="./app.mjs"></script>
     <script type="module" src="./scan-view.mjs"></script>
   </head>
@@ -20,20 +21,18 @@
     <a class="skip" href="#main">Skip to tool</a>
     <div class="shell">
       <header class="fw-site-header">
-        <a class="fw-site-brand" href="/" aria-label="Frameworked home">
-          <img src="/images/frameworked-mark.png" alt="" width="34" height="34" />
-          <span>Frameworked<span class="fw-brand-period">.</span></span>
-        </a>
-        <nav class="fw-site-nav" aria-label="Main navigation">
-          <a href="/">Home</a>
-          <a href="/tools/" aria-current="page">Tools</a>
-          <a href="/explore/">Explore</a>
-          <a href="/about/">About</a>
-        </nav>
-      </header>
+  <a class="fw-site-brand" href="/" aria-label="Frameworked home">
+    <img src="/images/frameworked-mark.png" alt="" width="48" height="48">
+    <span class="fw-brand-text"><strong>Frameworked<span class="fw-brand-period">.</span></strong><small>Exploring chemistry, one building block at a time.</small></span>
+  </a>
+  <nav class="fw-primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/tools/" aria-current="page">Tools</a><a href="/explore/">Explore</a><a href="/about/">About</a></nav>
+  <details class="fw-mobile-menu">
+    <summary aria-label="Open navigation"><span>Menu</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+    <nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/tools/" aria-current="page">Tools</a><a href="/explore/">Explore</a><a href="/about/">About</a></nav>
+  </details>
+</header>
       <main id="main">
         <section class="intro bragg-intro">
-          <p class="eyebrow">TOOLS / DIFFRACTION</p>
           <h1>Bragg’s law<span>.</span></h1>
           <p class="bragg-deck">Change the spacing between lattice planes and watch the diffraction angle respond.</p>
           <div class="bragg-equation math-display" aria-label="Bragg's law: n lambda equals two d sine theta">
@@ -114,7 +113,7 @@
           </section>
           <section class="visual" aria-label="Interactive Bragg experiment">
             <div class="experiment-heading">
-              <div><p class="eyebrow">LIVE DIFFRACTION</p><h2>Watch the angle change</h2></div>
+              <div><h2>Watch the angle change</h2></div>
             </div>
             <p class="experiment-helper" id="experimentHelper">Move the slider to change the plane spacing.</p>
             <p id="error" class="error" role="alert"></p>
@@ -159,7 +158,6 @@
           </section>
         </div>
         <section class="finite-scan" aria-labelledby="finite-scan-title">
-          <p class="eyebrow">INTERACTIVE EXPERIMENT / ONE PLANE FAMILY</p>
           <h2 id="finite-scan-title">Why do diffraction peaks appear?</h2>
           <p>Change the scattering angle and watch the waves shift. Can you find an angle where the combined wave becomes almost flat?</p>
           <p id="scanError" role="alert"></p>
@@ -212,7 +210,6 @@
           <summary>Explore constructive and destructive interference</summary>
           <section class="interference-lesson" aria-labelledby="interferenceTitle">
           <div class="interference-heading">
-            <p class="eyebrow">WHY SOME DIRECTIONS REINFORCE AND OTHERS DO NOT</p>
             <h2 id="interferenceTitle">What happens away from the Bragg angle?</h2>
             <p>Scattered waves are still present away from the Bragg condition, but they generally arrive with different phases. Compare two equal-amplitude contributions from neighboring planes: they add when their extra path is a whole number of wavelengths, and cancel when that path difference is a half-integer number of wavelengths.</p>
           </div>

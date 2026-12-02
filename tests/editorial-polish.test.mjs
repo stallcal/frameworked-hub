@@ -26,3 +26,25 @@ test("editorial polish removes ornamental numbering without removing useful cont
   assert.doesNotMatch(explore,/01 \/ ONLINE|02 \/ IN PERSON/);
   assert.match(explore,/Public beta/);
 });
+
+test("standalone tools use the same responsive navigation and retain scientific notes",()=>{
+  const headerCss=readFileSync("static/css/frameworked-standalone-header.css","utf8");
+  for(const slug of ["bragg","scherrer","reagent-ratios"]){
+    const h=readFileSync("static/tools/"+slug+"/index.html","utf8");
+    const header=h.match(/<header class="fw-site-header">[\s\S]*?<\/header>/)?.[0]||"";
+    assert.ok(header,slug);
+    assert.match(header,/class="fw-mobile-menu"/);
+    assert.match(header,/class="fw-brand-text"/);
+    assert.match(header,/src="\/images\/frameworked-mark.png"/);
+    for(const route of ["/","/tools/","/explore/","/about/"])
+      assert.equal(header.split('href="'+route+'"').length-1,route==="/"?3:2,slug+" "+route);
+    assert.doesNotMatch(header,/href="\/articles\/"/);
+    assert.match(h,/frameworked-standalone-header.css/);
+    assert.match(h,/frameworked-tool-polish.css/);
+  }
+  assert.match(headerCss,/@media \(max-width: 900px\)/);
+  assert.match(readFileSync("static/tools/bragg/index.html","utf8"),/not an experimental PXRD pattern/);
+  assert.match(readFileSync("static/tools/scherrer/index.html","utf8"),/not particle diameter/);
+  assert.match(readFileSync("static/tools/reagent-ratios/index.html","utf8"),/not necessarily balanced reaction coefficients/);
+  assert.match(tools,/class="workbench-jump"/);
+});
