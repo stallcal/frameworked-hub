@@ -264,8 +264,9 @@ test("Bragg explorer header matches Frameworked's main site navigation", () => {
   assert.match(header, /href="\/tools\/" aria-current="page"/);
   assert.doesNotMatch(header, /All tools/);
   assert.match(html, /href="\/css\/frameworked-standalone-header\.css"/);
-  assert.match(css, /\.fw-site-nav a\[aria-current\]::after/);
-  assert.match(css, /@media \(max-width: 850px\)/);
+  assert.match(css, /\.fw-site-header \.fw-primary-nav a\[aria-current\]/);
+  assert.match(header, /class="fw-mobile-menu"/);
+  assert.match(css, /@media \(max-width: 900px\)/);
 });
 
 

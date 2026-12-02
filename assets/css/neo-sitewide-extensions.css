@@ -342,3 +342,43 @@
     border-color: CanvasText;
   }
 }
+
+/* Refined workbench: the subject is the navigation, not a decorative tag.
+   Keep the original catalog and card partial unchanged. */
+.tools-page .tools-intro {align-items:center;gap:24px;padding-bottom:clamp(24px,3vw,42px);}
+.tools-page .tools-intro h1 {font-size:clamp(40px,5.2vw,76px);line-height:1.05;}
+.tools-page .tools-intro>p {font-size:clamp(18px,1.65vw,22px);max-width:440px;}
+.tools-page .workbench-jump {display:flex;flex-wrap:wrap;gap:8px 12px;padding:18px 0 8px;}
+.tools-page .workbench-jump a {display:inline-flex;align-items:center;min-height:40px;padding:7px 12px;border:1px solid var(--navy);background:white;border-radius:2px;font:700 14px/1.3 Libron,Georgia,serif;text-decoration:none;color:var(--navy);}
+.tools-page .workbench-jump a:hover {background:#eaf1f9;color:var(--blue);}
+.tools-page .workbench-jump a:focus-visible {outline:3px solid var(--red);outline-offset:3px;}
+.tools-page .fw-neo-workbench {margin-top:12px;}
+.tools-page .workbench-group {padding-top:24px;}
+.tools-page .workbench-group+.workbench-group {margin-top:24px;border-top:1px solid #c8d6e5;}
+.tools-page .workbench-group-heading {grid-template-columns:minmax(0,1fr);gap:7px;padding-bottom:18px;}
+.tools-page .workbench-group-heading h2 {font-size:clamp(25px,2.7vw,38px);}
+.tools-page .workbench-group-heading p {font:16px/1.45 Libron,Georgia,serif;max-width:720px;}
+.tools-page .fw-neo-workbench .chapter-collection {gap:16px;padding:0 4px 4px 0;}
+.tools-page .fw-neo-workbench .chapter-link {grid-template-columns:68px minmax(0,1fr) 22px;gap:15px;min-height:134px;padding:16px;border-radius:3px;box-shadow:3px 3px 0 var(--navy);}
+.tools-page .fw-neo-workbench .mini-tool-art {display:grid;place-items:center;width:68px;height:68px;padding:8px;background:#edf3fa;border:1px solid #cbd9e7;border-radius:2px;}
+.tools-page .fw-neo-workbench .mini-tool-art svg {width:100%;height:auto;}
+.tools-page .fw-neo-workbench .chapter-main {gap:6px;}
+.tools-page .fw-neo-workbench .chapter-main strong {font-size:clamp(20px,2vw,27px);overflow-wrap:break-word;}
+.tools-page .fw-neo-workbench .chapter-main small {font-size:16px;line-height:1.4;color:#40566e;}
+.tools-page .fw-neo-workbench .chapter-arrow {justify-self:end;}
+.tools-page .workbench-secondary {margin-top:34px;box-shadow:3px 3px 0 var(--navy);}
+@media (min-width:761px) and (max-width:900px) {
+  .tools-page .fw-neo-workbench .chapter-collection {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .tools-page .fw-neo-workbench .chapter-link {grid-template-columns:52px minmax(0,1fr) 18px;gap:10px;padding:13px;}
+  .tools-page .fw-neo-workbench .mini-tool-art {width:52px;height:52px;padding:5px;}
+}
+@media (max-width:520px) {
+  .tools-page .fw-neo-workbench .chapter-link {grid-template-columns:50px minmax(0,1fr) 18px;min-height:0;padding:14px 12px;gap:10px;}
+  .tools-page .fw-neo-workbench .mini-tool-art {width:50px;height:50px;padding:5px;}
+  .tools-page .fw-neo-workbench .chapter-main small {font-size:15px;}
+  .tools-page .workbench-jump {gap:7px;}
+  .tools-page .workbench-jump a {font-size:13px;min-height:36px;}
+}
+@media (hover:hover) {
+  .tools-page .fw-neo-workbench .chapter-link:hover {transform:translate(1px,1px);box-shadow:2px 2px 0 var(--navy);}
+}

@@ -1,0 +1,38 @@
+name: Editorial responsive WebKit QA
+on:
+  pull_request:
+    paths:
+      - 'layouts/about/**'
+      - 'layouts/tools/**'
+      - 'static/tools/**'
+      - 'static/css/frameworked-*.css'
+      - 'assets/css/neo-sitewide-extensions.css'
+      - 'assets/css/about-neo-refresh.css'
+      - 'tests/about-responsive.browser.mjs'
+      - '.github/workflows/editorial-polish.yml'
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.154.5'
+          extended: true
+      - run: hugo --environment production --destination public-production --cleanDestinationDir
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - run: node --test tests/about-responsive.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: about-responsive-webkit
+          path: test-artifacts/editorial-polish/
+          if-no-files-found: ignore
