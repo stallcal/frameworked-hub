@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/css/frameworked-brand.css">
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="/css/math.css" />
-    <link rel="stylesheet" href="/css/frameworked-standalone-header.css" />
+    <link rel="stylesheet" href="/css/frameworked-standalone-header.css?v=b8" />
     <link rel="stylesheet" href="/css/frameworked-tool-related.css" />
     <link rel="stylesheet" href="./scan.css" />
     <script type="module" src="./app.mjs"></script>
@@ -22,17 +22,26 @@
   <body class="bragg-compact">
     <a class="skip" href="#main">Skip to tool</a>
     <div class="shell">
-      <header class="fw-site-header">
-        <a class="fw-site-brand" href="/" aria-label="Frameworked home">
-          <img src="/images/frameworked-b8.svg" alt="" width="34" height="34" />
-          <span>Frameworked<span class="fw-brand-period">.</span></span>
+      <header class="fw-design-header">
+        <a class="site-brand" href="/" aria-label="Frameworked home">
+          <img src="/images/frameworked-b8.svg" alt="" width="48" height="48">
+          <span class="fw-brand-text"><strong>Frameworked<span class="brand-period">.</span></strong><small>Exploring chemistry, one building block at a time.</small></span>
         </a>
-        <nav class="fw-site-nav" aria-label="Main navigation">
-          <a href="/">Home</a>
-          <a href="/tools/" aria-current="page">Tools</a>
-          <a href="/explore/">Explore</a>
-          <a href="/about/">About</a>
+        <nav class="fw-primary-nav" aria-label="Main navigation">
+          <a href="/" data-nav-tone="home">Home</a>
+      <a href="/tools/" data-nav-tone="tools" aria-current="page">Tools</a>
+      <a href="/explore/" data-nav-tone="explore">Explore</a>
+      <a href="/about/" data-nav-tone="about">About</a>
         </nav>
+        <details class="fw-mobile-menu">
+          <summary><span>Menu</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/" data-nav-tone="home">Home</a>
+      <a href="/tools/" data-nav-tone="tools" aria-current="page">Tools</a>
+      <a href="/explore/" data-nav-tone="explore">Explore</a>
+      <a href="/about/" data-nav-tone="about">About</a>
+          </nav>
+        </details>
       </header>
       <main id="main">
         <section class="intro bragg-intro">
