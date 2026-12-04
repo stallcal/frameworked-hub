@@ -8,28 +8,28 @@
 @font-face{font-family:Libron;src:url('/fonts/libron/Libron-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:Libron;src:url('/fonts/libron/Libron-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
 :root{
-  --ink:#1c3049;
+  --ink:var(--fw-carbon);
   --ink-soft:#404040;
-  --green:#084b9e;
-  --green-dark:#073a79;
-  --amber:#9e382e;
-  --cream:#f7f9fc;
+  --green:var(--fw-blue);
+  --green-dark:var(--fw-blue);
+  --amber:var(--fw-coral);
+  --cream:var(--fw-paper);
   --paper:#ffffff;
-  --line:#d2dce8;
-  --muted:#eff4fa;
-  --brand-blue:#084b9e;
-  --brand-navy:#1c3049;
+  --line:var(--fw-line);
+  --muted:var(--fw-wash);
+  --brand-blue:var(--fw-blue);
+  --brand-navy:var(--fw-carbon);
   --brand-green:#089e4b;
-  --brand-red:#9e382e;
+  --brand-red:var(--fw-coral);
   --shadow:0 23px 65px rgba(28,48,73,.075);
 }
 body{font-family:Libron,Georgia,serif;color:var(--ink-soft)}
 .shell{max-width:1260px}
-.top-accent{background:linear-gradient(90deg,#084b9e 0 67%,#089e4b 67% 81%,#9e382e 81% 100%)}
-.site-header{background:#f7f9fcef;border-color:#cbd8e8}
+.top-accent{background:var(--fw-carbon)}
+.site-header{background:#f6f4efef;border-color:#cbd8e8}
 .brand{font-family:Libron,Georgia,serif;font-size:25px;font-weight:700;letter-spacing:-.07em;color:var(--brand-blue);gap:10px}
 .brand-symbol{display:block;width:31px;height:31px;object-fit:contain;flex:none}
-.brand-dot{color:var(--brand-red)}
+.brand-dot{color:inherit}
 .primary-nav{font-family:Libron,Georgia,serif;color:#1c4d8d;font-size:15px;font-weight:700;letter-spacing:.015em}
 .primary-nav a:hover,.header-link:hover,.text-link:hover{color:var(--brand-red)}
 .header-link{font-family:Libron,Georgia,serif;color:var(--brand-blue);font-size:14px;font-weight:700}
@@ -166,9 +166,9 @@ body{font-family:Libron,Georgia,serif;color:var(--ink-soft)}
 @media(max-width:600px){.header-inner{min-height:0;flex-wrap:wrap;justify-content:flex-start;gap:5px 15px;padding-top:17px}.brand{font-size:25px;width:100%;margin-bottom:4px}.brand-symbol{width:26px;height:26px}.primary-nav{font-size:14px;gap:22px;overflow-x:auto;width:100%;margin-left:0}.primary-nav a{padding:9px 0 15px}.tool-subnav{flex-wrap:wrap}.tool-subnav div{gap:17px}.hero h1{font-size:clamp(53px,13vw,73px)}.hero-lead{font-size:16px}.section-heading h2,.history h2,.sources h2{font-size:50px}.inspector h3{font-size:39px}}
 
 /* Focused calculator view. The essay/history material will become a separate article. */
-body{background:#f7f9fc;color:var(--brand-navy)}
+body{background:var(--fw-paper);color:var(--brand-navy)}
 .shell{width:calc(100% - clamp(44px,8.4vw,152px));max-width:1490px}
-.site-header{background:#f7f9fc;border-bottom:0}
+.site-header{background:var(--fw-paper);border-bottom:0}
 .header-inner{border-bottom:1px solid #c8d6e5}
 .primary-nav{color:var(--brand-navy)}
 .calculator-wrap{padding:47px 0 86px;background:transparent;border:0}
@@ -195,7 +195,7 @@ body{background:#f7f9fc;color:var(--brand-navy)}
 .empty-state button{background:#e9f1fb;border-color:#c3d6ed;color:var(--brand-blue)}
 .empty-state button:hover{background:#dceafa}
 .chart-tooltip{background:var(--brand-navy)}
-.tool-footer{background:#f7f9fc;border-top:2px solid var(--brand-blue);padding:43px 0 20px;color:var(--brand-navy)}
+.tool-footer{background:var(--fw-paper);border-top:2px solid var(--brand-blue);padding:43px 0 20px;color:var(--brand-navy)}
 .tool-footer .footer-top{display:block;padding-bottom:34px}
 .tool-footer .footer-wordmark{font:700 clamp(38px,5.6vw,70px)/1 Libron,Georgia,serif;letter-spacing:-.07em;color:var(--brand-blue)}
 .tool-footer .footer-wordmark span{color:var(--brand-red)}

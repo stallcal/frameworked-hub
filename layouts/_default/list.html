@@ -4,28 +4,26 @@
 <div class="fw-reading-room">
   <header class="fw-reading-room-hero" aria-labelledby="reading-title">
     <div class="fw-reading-room-copy">
-      <p class="design-eyebrow"><span class="mini-rule" aria-hidden="true"></span> FRAMEWORKED / THE READING ROOM</p>
-      <h1 id="reading-title">Take a closer look at <em>the science.</em></h1>
-      <p class="fw-reading-room-intro">Follow a question into the chemistry. Read the evidence, examine the assumptions, and make connections between research and the world around us.</p>
+      <h1 id="reading-title">Reading room</h1>
+      <p class="fw-reading-room-intro">Chemistry articles that explain what the evidence shows and what it leaves open.</p>
       <div class="fw-reading-room-actions">
         <a class="fw-reading-room-button" href="#fw-stories">Browse the stories <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></a>
         <a class="fw-reading-room-link" href="{{ "/explore/resources/" | relURL }}">Explore the resource library <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></a>
       </div>
     </div>
     <aside class="fw-reading-room-feature" aria-label="Frameworked editorial approach">
-      <p class="fw-reading-room-feature-top">THE FRAMEWORKED APPROACH <span> / 01</span></p>
       <svg viewBox="0 0 300 184" role="img" aria-labelledby="fw-cube-title fw-cube-description">
         <title id="fw-cube-title">Isometric cubic framework schematic</title>
         <desc id="fw-cube-description">A simplified three-dimensional open cube with connected metal-like nodes and linkers. Illustrative only; not the structure of a specific metal-organic framework.</desc>
-        <g fill="none" stroke="#91B8DC" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <g fill="none" stroke="#8DB5E3" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
           <path d="M150 13L84 50L150 88L216 50Z"/>
           <path d="M84 50V125L150 164L216 125V50"/>
           <path d="M150 88V164"/>
         </g>
-        <g fill="none" stroke="#DFECF9" stroke-width="3.2" stroke-linecap="round">
+        <g fill="none" stroke="#F2EFE7" stroke-width="3.2" stroke-linecap="round">
           <path d="M150 20L92 51M157 91L216 56M90 128L146 161"/>
         </g>
-        <g stroke="#1C3049" stroke-width="3.5" fill="#9E382E">
+        <g stroke="#252722" stroke-width="3.5" fill="#F29F8D">
           <circle cx="150" cy="13" r="10"/>
           <circle cx="84" cy="50" r="10"/>
           <circle cx="216" cy="50" r="10"/>
@@ -34,11 +32,8 @@
           <circle cx="216" cy="125" r="10"/>
           <circle cx="150" cy="164" r="10"/>
         </g>
-        <text x="150" y="182" text-anchor="middle" fill="#B9D4EE" font-family="'Courier New',monospace" font-size="8.5" letter-spacing=".8">CUBIC FRAMEWORK / SCHEMATIC</text>
+        <text x="150" y="182" text-anchor="middle" fill="#F2EFE7" font-family="'Courier New',monospace" font-size="8.5" letter-spacing=".8">CUBIC FRAMEWORK / SCHEMATIC</text>
       </svg>
-      <h2>Good questions.<br>Better evidence.</h2>
-      <p>Explanations grounded in scientific sources, with room for what we still don't know.</p>
-      <span class="fw-reading-room-feature-bottom">STRUCTURES / REACTIONS / ENVIRONMENT</span>
     </aside>
   </header>
 {{ else }}
@@ -62,9 +57,7 @@
 <section class="reading-list{{ if $isArticles }} fw-reading-room-list{{ end }}" {{ if $isArticles }}id="fw-stories"{{ end }} aria-label="{{ if $isArticles }}Published stories{{ else }}Published pages{{ end }}">
   {{ if and $isArticles $published }}<h2 class="section-title">Latest stories</h2>{{ end }}
   {{ range $published.ByDate.Reverse }}{{ partial "content-card.html" . }}{{ else }}{{ if $isArticles }}<div class="fw-reading-room-empty">
-    <p class="fw-reading-room-kicker">IN PREPARATION / THE READING ROOM</p>
-    <h2>Stories are taking shape.</h2>
-    <p>Our articles are still being prepared and reviewed. In the meantime, explore the interactive tools or browse the curated science library.</p>
+    <h2>Articles in preparation</h2>
     <div class="fw-reading-room-empty-links">
       <a href="{{ "/tools/" | relURL }}">Try an explorer <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></a>
       <a href="{{ "/explore/resources/" | relURL }}">Browse science resources <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></a>

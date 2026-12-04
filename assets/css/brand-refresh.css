@@ -1,0 +1,232 @@
+/* Site chrome only. Figure colors and interaction styles stay with each tool. */
+.site-header .brand-period,
+.footer-wordmark span { color: inherit; }
+.fw-design-header .fw-primary-nav a[aria-current],
+.fw-design-header .fw-mobile-menu nav a[aria-current] {
+  background: var(--fw-nav-accent, var(--fw-accent-sage));
+  color: var(--fw-carbon);
+}
+.fw-design-header .fw-mobile-menu[open] summary {
+  background: var(--fw-carbon);
+  color: var(--fw-paper);
+}
+.home .fw-neo-hero {
+  gap: clamp(28px, 5vw, 88px);
+  padding-block: clamp(34px, 5vw, 72px) clamp(32px, 4vw, 56px);
+}
+.home .fw-neo-hero h1 span { display: block; color: inherit; }
+.home .fw-neo-hero h1 .fw-hero-accent { color: var(--fw-carbon); }
+.home .fw-neo-hero-art {
+  isolation: isolate;
+  min-height: 0;
+  width: min(100% - 8px, 470px);
+  aspect-ratio: 1;
+  justify-self: center;
+  padding: 0;
+  background: var(--fw-surface);
+  border: 2px solid var(--fw-carbon);
+  border-radius: 5px;
+  box-shadow: 6px 6px 0 var(--fw-carbon);
+}
+.home .fw-neo-art-backdrop {
+  clip-path: none;
+  opacity: 1;
+  inset: 0;
+  background-image: radial-gradient(var(--fw-line) .8px, transparent .8px);
+  background-size: 18px 18px;
+  background-color: transparent;
+  mask-image: radial-gradient(ellipse, transparent 45%, #000 85%);
+}
+.home .fw-neo-hero-art img { width: 94%; max-width: none; max-height: none; filter: none; }
+.home .fw-neo-feature-card {
+  background: var(--fw-surface);
+  box-shadow: 5px 5px 0 var(--fw-carbon);
+}
+.home .fw-feature-visual { border-radius: 3px; }
+.home .fw-topic-card { background: var(--fw-surface); }
+.page-heading h1, .article-heading h1, .tools-intro h1, .explore-layout h1 { color: var(--fw-carbon); }
+@media (max-width: 560px) {
+  .home .fw-neo-hero h1 span { display: inline; }
+  .home .fw-neo-hero h1 span + span::before { content: " "; white-space: pre; }
+  .home .fw-neo-hero-art { width: min(92%, 285px); }
+  .home .fw-neo-hero { gap: 26px; }
+}
+@media (max-width: 375px) {
+  .home .fw-neo-section-heading h2 {
+    flex-shrink: 1;
+    min-width: 0;
+    font-size: clamp(26px, 8vw, 31px);
+  }
+}
+
+/* Editorial covers by discipline. Color never identifies an atom or chart series. */
+[data-tool-family="materials"]       { --fw-cover-wash: #dce9f4; --fw-cover-ink: #375b73; }
+[data-tool-family="adsorption"]      { --fw-cover-wash: #dcebdc; --fw-cover-ink: #416754; }
+[data-tool-family="crystallography"] { --fw-cover-wash: #f5ded5; --fw-cover-ink: #a04b40; }
+[data-tool-family="spectroscopy"]    { --fw-cover-wash: #e9e0f2; --fw-cover-ink: #65497c; }
+[data-tool-family="practical"]       { --fw-cover-wash: #f2e8c9; --fw-cover-ink: #75560f; }
+[data-tool-family="quantum"]         { --fw-cover-wash: #dcebed; --fw-cover-ink: #326367; }
+
+.home .fw-neo-feature-card[data-tool-family] .fw-feature-visual {
+  background: var(--fw-cover-wash);
+  border: 1px solid color-mix(in srgb, var(--fw-cover-ink) 28%, var(--fw-cover-wash));
+  padding: clamp(8px, 1.1vw, 18px);
+}
+.home .fw-neo-feature-card[data-tool-family] .fw-feature-eyebrow { color: var(--fw-cover-ink); }
+.home .fw-neo-feature-card[data-tool-family] .fw-feature-open {
+  background: var(--fw-cover-ink);
+  color: #fff;
+}
+.tools-page .fw-neo-workbench [data-tool-family] .chapter-link,
+.tools-page .fw-neo-workbench[data-tool-family] .chapter-link {
+  grid-template-columns: clamp(78px, 8vw, 123px) minmax(0, 1fr) 22px;
+  background: var(--fw-surface);
+}
+.tools-page .fw-neo-workbench [data-tool-family] .mini-tool-art,
+.tools-page .fw-neo-workbench[data-tool-family] .mini-tool-art {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  aspect-ratio: 4 / 3;
+  color: var(--fw-carbon);
+  background: var(--fw-cover-wash);
+  border: 1px solid color-mix(in srgb, var(--fw-cover-ink) 28%, var(--fw-cover-wash));
+  border-radius: 3px;
+}
+.fw-neo-workbench [data-tool-family] .mini-tool-art svg,
+.fw-neo-workbench[data-tool-family] .mini-tool-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70px;
+}
+.fw-neo-workbench [data-tool-family] .chapter-arrow,
+.fw-neo-workbench[data-tool-family] .chapter-arrow { color: var(--fw-cover-ink); }
+.fw-neo-workbench .workbench-group-heading h2::before {
+  content: "";
+  display: inline-block;
+  inline-size: .28em;
+  block-size: .62em;
+  margin-inline-end: .27em;
+  vertical-align: .04em;
+  background: var(--fw-cover-wash);
+  border: 1px solid var(--fw-cover-ink);
+  border-radius: 2px;
+}
+.tools-page .workbench-secondary[data-tool-family] { background: var(--fw-cover-wash); }
+
+@media (max-width: 520px) {
+  .tools-page .fw-neo-workbench [data-tool-family] .chapter-link,
+  .tools-page .fw-neo-workbench[data-tool-family] .chapter-link {
+    grid-template-columns: clamp(50px, 17vw, 78px) minmax(0, 1fr) 16px;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .tools-page .fw-neo-workbench [data-tool-family] .mini-tool-art,
+  .tools-page .fw-neo-workbench[data-tool-family] .mini-tool-art { padding: 6px; }
+}
+
+/* Quiet editorial hierarchy. Keep the figure type and tool numerics independent. */
+.explore-layout,
+.explore-layout :is(input, select, button, h1 em) { font-family: 'Libron', Georgia, serif; }
+.explore-layout .fw-resource-hero { display: block; padding-bottom: clamp(28px, 4vw, 48px); }
+.explore-layout .explore-lead h1 { color: var(--fw-carbon); }
+.explore-layout .explore-lead p:last-child,
+.explore-layout .fw-resource-hero-copy p:last-child,
+.explore-layout .explore-destination-body > span,
+.explore-layout .explore-destination-body small { color: var(--fw-muted); }
+.explore-layout .explore-destination[data-explore-destination] {
+  grid-template-rows: auto;
+  gap: 12px;
+  align-content: center;
+  min-height: clamp(140px, 18vw, 200px);
+  box-shadow: 5px 5px 0 var(--fw-carbon);
+}
+[data-explore-destination="library"] { --fw-topic-wash: var(--fw-plum-wash); --fw-topic-ink: #65497c; }
+[data-explore-destination="atlas"] { --fw-topic-wash: var(--fw-pine-wash); --fw-topic-ink: var(--fw-pine); }
+.explore-layout .explore-destination[data-explore-destination] { background: var(--fw-topic-wash); }
+.explore-layout .explore-destination[data-explore-destination] .explore-destination-arrow { color: var(--fw-topic-ink); }
+
+[data-topic="mofs"], [data-topic="engineering"] { --fw-topic-wash: #dce9f4; --fw-topic-ink: var(--fw-blue); }
+[data-topic="pfas"], [data-topic="climate"] { --fw-topic-wash: var(--fw-pine-wash); --fw-topic-ink: var(--fw-pine); }
+[data-topic="crystallography"] { --fw-topic-wash: var(--fw-coral-wash); --fw-topic-ink: var(--fw-coral); }
+[data-topic="chemistry"], [data-topic="mathematics"] { --fw-topic-wash: var(--fw-gold-wash); --fw-topic-ink: #75560f; }
+[data-topic="physics"], [data-topic="space"] { --fw-topic-wash: var(--fw-plum-wash); --fw-topic-ink: #65497c; }
+.explore-layout .topic-grid .topic-card[data-topic] {
+  min-height: clamp(94px, 13vw, 124px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  grid-template-rows: auto;
+  padding: 16px 45px 16px 16px;
+  box-shadow: 4px 4px 0 var(--fw-carbon);
+  background: var(--fw-topic-wash, var(--fw-surface));
+}
+.explore-layout .topic-card[data-topic] .topic-arrow {
+  color: var(--fw-topic-ink, var(--fw-muted));
+  top: 50%;
+  transform: translateY(-50%);
+}
+.explore-layout .explore-breadcrumb a,
+.explore-layout .resource-entry-title span,
+.explore-layout .resource-entry-title:hover { color: var(--fw-pine); }
+.explore-layout .resource-doi,
+.explore-layout .resource-count,
+.explore-layout .resource-entry-meta { color: var(--fw-muted); }
+.explore-layout .resource-filters label { letter-spacing: .018em; }
+.explore-layout .resource-filters .resource-reset { background: var(--fw-pine); color: #fff; }
+.fw-about .fw-about-feature { min-height: clamp(230px, 26vw, 362px); justify-content: center; }
+.fw-about .fw-about-feature-statement strong:nth-child(2) { color: #9ac7ab; }
+.fw-about .fw-about-feature-statement strong:nth-child(3) { color: #bba8d6; }
+.fw-reading-room .fw-reading-room-feature { min-height: 0; align-content: center; }
+.fw-about .fw-about-next-links a { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* B8 pastels for the site's entry points. Strong accents are scoped to the
+   corresponding subject. Neutral layout and scientific figure colors stay put. */
+[data-nav-tone="home"] { --fw-nav-accent: var(--fw-accent-sage); }
+[data-nav-tone="tools"] { --fw-nav-accent: var(--fw-accent-sky); }
+[data-nav-tone="explore"] { --fw-nav-accent: var(--fw-accent-lilac); }
+[data-nav-tone="about"] { --fw-nav-accent: var(--fw-accent-coral); }
+.fw-design-header :is(.fw-primary-nav, .fw-mobile-menu) a[data-nav-tone] {
+  color: var(--fw-carbon);
+  background: color-mix(in srgb, var(--fw-nav-accent) 65%, var(--fw-paper));
+  border: 2px solid var(--fw-carbon);
+  border-radius: 3px;
+}
+.fw-design-header :is(.fw-primary-nav, .fw-mobile-menu) a[data-nav-tone]:is([aria-current], :hover) {
+  color: var(--fw-carbon);
+  background: var(--fw-nav-accent);
+  border-color: var(--fw-carbon);
+}
+.fw-design-header .fw-mobile-menu:not([open]) summary {
+  background: var(--fw-accent-ochre);
+  color: var(--fw-carbon);
+}
+.fw-design-header :is(.fw-primary-nav, .fw-mobile-menu) :is(a, summary):focus-visible,
+.home :is(.fw-neo-primary-action, .fw-neo-secondary-action, .fw-neo-feature-card, .fw-topic-card):focus-visible {
+  outline-color: var(--fw-carbon);
+}
+.home .fw-neo-hero-actions .fw-neo-primary-action,
+.home .fw-neo-hero-actions .fw-neo-secondary-action,
+.fw-about .fw-about-actions .fw-about-primary {
+  background: var(--fw-cta-fill);
+  color: var(--fw-carbon);
+}
+.home .fw-neo-hero-actions .fw-neo-primary-action,
+.fw-about .fw-about-actions .fw-about-primary { --fw-cta-fill: var(--fw-accent-sage); }
+.home .fw-neo-hero-actions .fw-neo-secondary-action { --fw-cta-fill: var(--fw-accent-lilac); }
+.home .fw-neo-hero-actions :is(.fw-neo-primary-action, .fw-neo-secondary-action):hover,
+.fw-about .fw-about-actions .fw-about-primary:hover {
+  background: color-mix(in srgb, var(--fw-cta-fill) 88%, var(--fw-carbon));
+  color: var(--fw-carbon);
+}
+.home .fw-topic-card[data-tool-family] :is(.fw-topic-icon,.fw-topic-arrow) {
+  color: var(--fw-cover-ink);
+}
+.home .fw-topic-card[data-tool-family] .fw-topic-icon { background: var(--fw-cover-wash); }
+.home .fw-topic-card[data-tool-family]:hover { background: var(--fw-cover-wash); }
+.home .home-section h2 em,
+.fw-about .fw-about-hero h1 span { color: var(--fw-pine); }
+.fw-about .fw-about-feature { box-shadow: 6px 6px 0 #bba8d6; }

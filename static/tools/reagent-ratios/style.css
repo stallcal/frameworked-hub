@@ -1,6 +1,6 @@
 @font-face{font-family:Libron;src:url("/fonts/libron/Libron-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Libron;src:url("/fonts/libron/Libron-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-:root{--blue:#084b9e;--navy:#1c3049;--red:#9e382e;--green:#089e4b;--paper:#f7f9fc;--ink:#404040;--muted:#53667d;--line:#c9d6e6;--wash:#eaf2fc;--white:#fff;--serif:Libron,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--blue:var(--fw-blue);--navy:var(--fw-carbon);--red:var(--fw-coral);--green:#089e4b;--paper:var(--fw-paper);--ink:#404040;--muted:var(--fw-muted);--line:var(--fw-line);--wash:var(--fw-wash);--white:#fff;--serif:Libron,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--navy);font:17px/1.55 var(--serif)}
@@ -125,3 +125,7 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 @media(max-width:760px){.page{width:min(100% - 32px,1290px)}.site-header{height:72px}.brand{font-size:26px}.page-intro{padding:32px 0 30px}.intro-layout{grid-template-columns:1fr;gap:24px}.intro-diagram{display:none}.intro-copy{font-size:17px}.workspace{grid-template-columns:1fr}.output-panel{position:static}.reference-fields{grid-template-columns:1fr 1fr}.method-section{grid-template-columns:1fr;gap:20px;padding:53px 0 60px}.method-section h2{font-size:32px}footer{padding:22px 0;flex-wrap:wrap;min-height:0}}
 @media(max-width:480px){.page{width:min(100% - 24px,1290px)}.site-header{height:auto;min-height:92px;align-items:flex-start;flex-wrap:wrap;gap:10px;padding:14px 0}.site-header nav{width:100%;justify-content:flex-start;gap:14px}.page-intro h1{font-size:43px}.entry-panel,.output-panel{padding:18px 16px}.reagent-card{padding:13px 11px 14px}.reagent-grid{grid-template-columns:1fr 1fr;gap:9px}.reagent-grid .name-field{grid-column:1/-1}.reference-fields{grid-template-columns:1fr}.field input,.field select{height:44px;padding:8px}.output-top h2{font-size:25px}.result-mass{font-size:18px}.method-section{padding:40px 0 54px}.formula-panel{padding:18px}.site-header nav a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.site-header .brand{display:inline-flex;align-items:center;gap:7px;color:var(--fw-carbon)}
+.site-header .brand img{flex:none;display:block}.site-header .brand span{color:inherit}
+@media(max-width:420px){.site-header .brand img{width:25px;height:25px}.site-header .brand{gap:4px;font-size:22px}}

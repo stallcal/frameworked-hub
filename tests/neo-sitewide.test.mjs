@@ -70,7 +70,7 @@ test("global spacing and inset footer polish preserve page layout and metadata",
   assert.match(base, /class="footer-version"/);
   assert.match(base, /class="footer-back-top"/);
   assert.match(base, /site\.Params\.uiVersion/);
-  assert.match(config, /uiVersion: "0\.1\.4"/);
+  assert.match(config, /uiVersion: "0\.2\.0"/);
   assert.match(polish, /\.interior \.fw-reading-room-hero/);
   assert.match(polish, /\.about-page \.fw-about-hero/);
   assert.match(polish, /\.tools-page \.tools-intro/);
@@ -93,10 +93,8 @@ test("Science Resources styling is isolated, legible and reachable from topic li
     "Resource Library overrides should load after shared styles"
   );
   assert.match(resource, /class="explore-lead fw-resource-hero"/);
-  assert.match(resource, /class="fw-resource-summary"/);
+  assert.doesNotMatch(resource, /class="fw-resource-summary"|topic-card-kicker|explore-destination-index/);
   assert.match(resource, /len \$catalog\.resources/);
-  assert.match(resource, /len \$catalog\.topics/);
-  assert.match(resource, /len \$catalog\.kinds/);
   assert.match(resource, /range \$catalog\.topics/);
   assert.match(resource, /topic=%s#all-resources-heading/);
   assert.match(resource, /id="resource-search"/);
@@ -109,12 +107,14 @@ test("Science Resources styling is isolated, legible and reachable from topic li
     ".resource-library .resource-filters label",
     ".resource-library .resource-entry-description",
     ".resource-library .resource-entry-meta",
-    ".resource-library .resource-topic-help",
     ".resource-library .resource-empty[hidden]"
   ]) assert.ok(libraryCss.includes(selector), "Missing readable library style: " + selector);
   assert.match(libraryCss, /font: 400 18px\/1\.55/);
   assert.match(libraryCss, /font: 700 13px\/1\.4/);
   assert.match(libraryCss, /focus-visible/);
+  assert.doesNotMatch(libraryCss, /Courier New|monospace/);
+  assert.doesNotMatch(readFileSync("assets/css/explore.css", "utf8"), /Courier New|monospace|var\(--display\)/);
+  assert.match(resource, /data-topic="{{ \.id }}"/);
   assert.match(libraryCss, /max-width: 620px/);
   assert.match(libraryCss, /forced-colors: active/);
   assert.doesNotMatch(libraryCss, /(?:^|\n)\s*(?:canvas|\.article-body|\.atlas-page|\.home)\s*\{/);
