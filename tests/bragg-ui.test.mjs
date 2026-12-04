@@ -263,7 +263,7 @@ test("Bragg explorer header matches Frameworked's main site navigation", () => {
   assert.match(header, /src="\/images\/frameworked-b8\.svg"/);
   assert.match(header, /href="\/tools\/" data-nav-tone="tools" aria-current="page"/);
   assert.doesNotMatch(header, /All tools/);
-  assert.match(html, /href="\/css\/frameworked-standalone-header\.css"/);
+  assert.match(html, /href="\/css\/frameworked-standalone-header\.css\?v=b8"/);
   assert.match(css, /\[data-nav-tone="about"\]\s*\{ --fw-nav-accent: var\(--fw-accent-coral\)/);
   assert.match(header, /<details class="fw-mobile-menu">/);
   assert.equal([...header.matchAll(/aria-current="page"/g)].length, 2);
