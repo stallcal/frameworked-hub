@@ -65,3 +65,69 @@
     font-size: clamp(26px, 8vw, 31px);
   }
 }
+
+/* Editorial covers by discipline. Color never identifies an atom or chart series. */
+[data-tool-family="materials"]       { --fw-cover-wash: #dce9f4; --fw-cover-ink: #375b73; }
+[data-tool-family="adsorption"]      { --fw-cover-wash: #dcebdc; --fw-cover-ink: #416754; }
+[data-tool-family="crystallography"] { --fw-cover-wash: #f5ded5; --fw-cover-ink: #a64236; }
+[data-tool-family="spectroscopy"]    { --fw-cover-wash: #e9e0f2; --fw-cover-ink: #65497c; }
+[data-tool-family="practical"]       { --fw-cover-wash: #f2e8c9; --fw-cover-ink: #75560f; }
+[data-tool-family="quantum"]         { --fw-cover-wash: #dcebed; --fw-cover-ink: #326367; }
+
+.home .fw-neo-feature-card[data-tool-family] .fw-feature-visual {
+  background: var(--fw-cover-wash);
+  border: 1px solid color-mix(in srgb, var(--fw-cover-ink) 28%, var(--fw-cover-wash));
+  padding: clamp(8px, 1.1vw, 18px);
+}
+.home .fw-neo-feature-card[data-tool-family] .fw-feature-eyebrow,
+.home .fw-neo-feature-card[data-tool-family] .fw-feature-open { color: var(--fw-cover-ink); }
+.tools-page .fw-neo-workbench [data-tool-family] .chapter-link,
+.tools-page .fw-neo-workbench[data-tool-family] .chapter-link {
+  grid-template-columns: clamp(78px, 8vw, 123px) minmax(0, 1fr) 22px;
+  background: var(--fw-surface);
+}
+.tools-page .fw-neo-workbench [data-tool-family] .mini-tool-art,
+.tools-page .fw-neo-workbench[data-tool-family] .mini-tool-art {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  aspect-ratio: 4 / 3;
+  color: var(--fw-carbon);
+  background: var(--fw-cover-wash);
+  border: 1px solid color-mix(in srgb, var(--fw-cover-ink) 28%, var(--fw-cover-wash));
+  border-radius: 3px;
+}
+.fw-neo-workbench [data-tool-family] .mini-tool-art svg,
+.fw-neo-workbench[data-tool-family] .mini-tool-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70px;
+}
+.fw-neo-workbench [data-tool-family] .chapter-arrow,
+.fw-neo-workbench[data-tool-family] .chapter-arrow { color: var(--fw-cover-ink); }
+.fw-neo-workbench .workbench-group-heading h2::before {
+  content: "";
+  display: inline-block;
+  inline-size: .28em;
+  block-size: .62em;
+  margin-inline-end: .27em;
+  vertical-align: .04em;
+  background: var(--fw-cover-wash);
+  border: 1px solid var(--fw-cover-ink);
+  border-radius: 2px;
+}
+.tools-page .workbench-secondary[data-tool-family] { background: var(--fw-cover-wash); }
+
+@media (max-width: 520px) {
+  .tools-page .fw-neo-workbench [data-tool-family] .chapter-link,
+  .tools-page .fw-neo-workbench[data-tool-family] .chapter-link {
+    grid-template-columns: clamp(50px, 17vw, 78px) minmax(0, 1fr) 16px;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .tools-page .fw-neo-workbench [data-tool-family] .mini-tool-art,
+  .tools-page .fw-neo-workbench[data-tool-family] .mini-tool-art { padding: 6px; }
+}

@@ -21,7 +21,7 @@
     <p>Explore the science by changing a parameter and seeing what happens.</p>
   </div>
   <div class="fw-neo-featured-grid">
-    <a class="fw-neo-feature-card fw-feature-bragg" href="{{ "/tools/bragg/" | relURL }}" aria-label="Open Bragg's law explorer">
+    <a class="fw-neo-feature-card fw-feature-bragg" data-tool-family="crystallography" href="{{ "/tools/bragg/" | relURL }}" aria-label="Open Bragg's law explorer">
       <span class="fw-feature-visual" aria-hidden="true">
         <svg viewBox="0 0 300 220" focusable="false">
           <g stroke="#9E382E" stroke-width="3" fill="none"><path d="M24 108H277M24 148H277M24 188H277"/></g>
@@ -49,7 +49,7 @@
       </span>
     </a>
     {{ if fileExists "static/tools/wave-interference/index.html" }}
-    <a class="fw-neo-feature-card fw-feature-wave" href="{{ "/tools/wave-interference/" | relURL }}" aria-label="Open Wave Interference Explorer">
+    <a class="fw-neo-feature-card fw-feature-wave" data-tool-family="quantum" href="{{ "/tools/wave-interference/" | relURL }}" aria-label="Open Wave Interference Explorer">
       <span class="fw-feature-visual" aria-hidden="true">
         <svg viewBox="0 0 300 220" focusable="false">
           <path d="M20 20C36 2 52 2 68 20S100 38 116 20S148 2 164 20S196 38 212 20S244 2 260 20S276 38 290 20" fill="none" stroke="#084B9E" stroke-width="4"/>
@@ -67,7 +67,7 @@
       </span>
     </a>
     {{ else }}
-    <a class="fw-neo-feature-card fw-feature-wave" href="{{ "/tools/normal-modes/" | relURL }}" aria-label="Open Molecular Normal Mode Explorer">
+    <a class="fw-neo-feature-card fw-feature-wave" data-tool-family="spectroscopy" href="{{ "/tools/normal-modes/" | relURL }}" aria-label="Open Molecular Normal Mode Explorer">
       <span class="fw-feature-visual" aria-hidden="true">
         <svg viewBox="0 0 300 220" focusable="false">
           <g stroke="#1C3049" stroke-width="7" stroke-linecap="round">
