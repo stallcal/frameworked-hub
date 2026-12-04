@@ -2,14 +2,14 @@
  * Pastels are decoration; use the darker companion colors for text.
  * Scientific encodings (atoms, diffraction, plot series) remain independent. */
 :root {
-  --fw-paper: #f2efe7;
+  --fw-paper: #f6f4ef;
   --fw-carbon: #252722;
-  --fw-surface: #fcfaf5;
-  --fw-wash: #ebe6dc;
-  --fw-line: #cbc4b6;
+  --fw-surface: #fcfbf8;
+  --fw-wash: #eeebe5;
+  --fw-line: #cfcac0;
   --fw-muted: #595d53;
-  --fw-coral: #a64236;
-  --fw-coral-strong: #86332c;
+  --fw-coral: #a04b40;
+  --fw-coral-strong: #7e392f;
   --fw-coral-wash: #f3e2db;
   --fw-blue: #375b73;
   --fw-blue-wash: #e5edf0;
@@ -17,4 +17,9 @@
   --fw-pine-wash: #e5ece2;
   --fw-gold-wash: #eee6d1;
   --fw-plum-wash: #ebe4f0;
+  --fw-accent-coral: #f29f8d;
+  --fw-accent-sky: #8db5e3;
+  --fw-accent-sage: #9ac7ab;
+  --fw-accent-lilac: #bba8d6;
+  --fw-accent-ochre: #d5bd78;
 }

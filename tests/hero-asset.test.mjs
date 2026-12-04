@@ -15,7 +15,7 @@ test("The homepage and header share the vector B8 with all eight original node c
   assert.match(home,/width="1024" height="1024"/);
 });
 test("The shell and standalone tools share the palette", () => {
-  assert.match(brand,/--fw-paper:\s*#f2efe7/i);
+  assert.match(brand,/--fw-paper:\s*#f6f4ef/i);
   assert.match(brand,/--fw-carbon:\s*#252722/i);
   for (const template of [base,...["bragg","scherrer","reagent-ratios"].map(t=>read("static/tools/"+t+"/index.html"))]) assert.match(template,/\/css\/frameworked-brand\.css/);
   for (const t of ["bragg","scherrer","reagent-ratios"]) assert.match(read("static/tools/"+t+"/index.html"),/src="\/images\/frameworked-b8\.svg"/);

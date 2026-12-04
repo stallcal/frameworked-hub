@@ -4,7 +4,7 @@
 {{- $buildSHA := os.Getenv "CF_PAGES_COMMIT_SHA" -}}
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F2EFE7">
+<meta name="theme-color" content="#F6F4EF">
 <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}Frameworked</title>
 <meta name="description" content="{{ .Description | default site.Params.description }}">
 {{ if or hugo.IsServer (eq hugo.Environment "preview") .Draft }}<meta name="robots" content="noindex,nofollow">{{ end }}
@@ -16,7 +16,7 @@
 <meta property="og:image" content="{{ "images/frameworked-b8-share.jpg" | absURL }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Frameworked wordmark with an eight-color lattice on warm paper">
+<meta property="og:image:alt" content="Frameworked wordmark with an eight-color lattice on neutral paper">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="preload" href="{{ "fonts/libron/Libron-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
@@ -50,18 +50,18 @@
     <span class="fw-brand-text"><strong>Frameworked<span class="brand-period">.</span></strong><small>Exploring chemistry, one building block at a time.</small></span>
   </a>
   <nav class="fw-primary-nav" aria-label="Main navigation">
-    <a href="{{ "/" | relURL }}" {{ if .IsHome }}aria-current="page"{{ end }}>Home</a>
-<a href="{{ "/tools/" | relURL }}" {{ if eq .Section "tools" }}aria-current="page"{{ end }}>Tools</a>
-<a href="{{ "/explore/" | relURL }}" {{ if eq .Section "atlas" }}aria-current="location"{{ else if eq .Section "explore" }}aria-current="page"{{ end }}>Explore</a>
-<a href="{{ "/about/" | relURL }}" {{ if .Params.isAbout }}aria-current="page"{{ end }}>About</a>
+    <a href="{{ "/" | relURL }}" data-nav-tone="home" {{ if .IsHome }}aria-current="page"{{ end }}>Home</a>
+<a href="{{ "/tools/" | relURL }}" data-nav-tone="tools" {{ if eq .Section "tools" }}aria-current="page"{{ end }}>Tools</a>
+<a href="{{ "/explore/" | relURL }}" data-nav-tone="explore" {{ if eq .Section "atlas" }}aria-current="location"{{ else if eq .Section "explore" }}aria-current="page"{{ end }}>Explore</a>
+<a href="{{ "/about/" | relURL }}" data-nav-tone="about" {{ if .Params.isAbout }}aria-current="page"{{ end }}>About</a>
   </nav>
   <details class="fw-mobile-menu">
     <summary><span>Menu</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
     <nav aria-label="Mobile navigation">
-      <a href="{{ "/" | relURL }}" {{ if .IsHome }}aria-current="page"{{ end }}>Home</a>
-<a href="{{ "/tools/" | relURL }}" {{ if eq .Section "tools" }}aria-current="page"{{ end }}>Tools</a>
-<a href="{{ "/explore/" | relURL }}" {{ if eq .Section "atlas" }}aria-current="location"{{ else if eq .Section "explore" }}aria-current="page"{{ end }}>Explore</a>
-<a href="{{ "/about/" | relURL }}" {{ if .Params.isAbout }}aria-current="page"{{ end }}>About</a>
+      <a href="{{ "/" | relURL }}" data-nav-tone="home" {{ if .IsHome }}aria-current="page"{{ end }}>Home</a>
+<a href="{{ "/tools/" | relURL }}" data-nav-tone="tools" {{ if eq .Section "tools" }}aria-current="page"{{ end }}>Tools</a>
+<a href="{{ "/explore/" | relURL }}" data-nav-tone="explore" {{ if eq .Section "atlas" }}aria-current="location"{{ else if eq .Section "explore" }}aria-current="page"{{ end }}>Explore</a>
+<a href="{{ "/about/" | relURL }}" data-nav-tone="about" {{ if .Params.isAbout }}aria-current="page"{{ end }}>About</a>
     </nav>
   </details>
 </header>

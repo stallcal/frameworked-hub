@@ -26,7 +26,7 @@
 body{font-family:Libron,Georgia,serif;color:var(--ink-soft)}
 .shell{max-width:1260px}
 .top-accent{background:var(--fw-carbon)}
-.site-header{background:#f2efe7ef;border-color:#cbd8e8}
+.site-header{background:#f6f4efef;border-color:#cbd8e8}
 .brand{font-family:Libron,Georgia,serif;font-size:25px;font-weight:700;letter-spacing:-.07em;color:var(--brand-blue);gap:10px}
 .brand-symbol{display:block;width:31px;height:31px;object-fit:contain;flex:none}
 .brand-dot{color:inherit}
