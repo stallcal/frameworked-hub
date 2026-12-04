@@ -251,7 +251,7 @@ test("equation accent rule has a deliberate left inset", () => {
 test("Bragg explorer header matches Frameworked's main site navigation", () => {
   const html = readFileSync(new URL("../static/tools/bragg/index.html", import.meta.url), "utf8");
   const css = readFileSync(new URL("../static/css/frameworked-standalone-header.css", import.meta.url), "utf8");
-  const match = html.match(/<header class="fw-site-header">([\s\S]*?)<\/header>/);
+  const match = html.match(/<header class="fw-design-header">([\s\S]*?)<\/header>/);
   assert.ok(match, "Expected modern Frameworked site header");
   const header = match[1];
   for (const [path, label] of [
@@ -261,11 +261,13 @@ test("Bragg explorer header matches Frameworked's main site navigation", () => {
   }
   assert.doesNotMatch(header, /href="\/articles\/"/);
   assert.match(header, /src="\/images\/frameworked-b8\.svg"/);
-  assert.match(header, /href="\/tools\/" aria-current="page"/);
+  assert.match(header, /href="\/tools\/" data-nav-tone="tools" aria-current="page"/);
   assert.doesNotMatch(header, /All tools/);
   assert.match(html, /href="\/css\/frameworked-standalone-header\.css"/);
-  assert.match(css, /\.fw-site-nav a\[aria-current\]::after/);
-  assert.match(css, /@media \(max-width: 850px\)/);
+  assert.match(css, /\[data-nav-tone="about"\]\s*\{ --fw-nav-accent: var\(--fw-accent-coral\)/);
+  assert.match(header, /<details class="fw-mobile-menu">/);
+  assert.equal([...header.matchAll(/aria-current="page"/g)].length, 2);
+  assert.match(css, /@media \(max-width: 900px\)/);
 });
 
 
