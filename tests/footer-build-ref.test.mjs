@@ -6,7 +6,7 @@ const base = readFileSync("layouts/_default/baseof.html", "utf8");
 const config = readFileSync("config.yml", "utf8");
 
 test("existing manual UI version remains unchanged", () => {
-  assert.match(config, /uiVersion: "0\.1\.4"/);
+  assert.match(config, /uiVersion: "0\.2\.0"/);
   assert.match(base, /class="footer-version" aria-label="Interface version"/);
   assert.match(base, /site\.Params\.uiVersion/);
 });

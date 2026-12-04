@@ -22,7 +22,7 @@
 .fw-reading-room-intro {
   margin:0;
   max-width:615px;
-  color:#40566e;
+  color:var(--fw-muted);
   font-size:clamp(19px,1.65vw,24px);
   line-height:1.46;
 }
@@ -49,7 +49,7 @@
   font-size:17px;
   text-decoration:none;
 }
-.fw-reading-room-button:hover { background:#822F27; color:#fff; }
+.fw-reading-room-button:hover { background:var(--fw-coral-strong); color:#fff; }
 .fw-reading-room-link { display:inline-flex; align-items:center; gap:10px; color:var(--blue); font-weight:700; font-size:17px; }
 .fw-reading-room-link .fw-arrow-icon,.fw-reading-room-button .fw-arrow-icon { width:18px;height:18px; }
 .fw-reading-room-feature {
@@ -79,7 +79,7 @@
   letter-spacing:-.04em;
 }
 .fw-reading-room-feature>p:not(.fw-reading-room-feature-top) {
-  color:#d5e3f2;
+  color:var(--fw-line);
   font-size:17px;
   line-height:1.4;
   max-width:420px;
@@ -127,7 +127,7 @@
 }
 .fw-reading-room-empty>p:not(.fw-reading-room-kicker) {
   font-size:19px;
-  color:#4b6179;
+  color:var(--fw-muted);
   max-width:660px;
   line-height:1.52;
 }

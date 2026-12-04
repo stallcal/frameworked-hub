@@ -1,0 +1,20 @@
+/* Social identity, shared by Hugo and the standalone workbench pages.
+ * Pastels are decoration; use the darker companion colors for text.
+ * Scientific encodings (atoms, diffraction, plot series) remain independent. */
+:root {
+  --fw-paper: #f2efe7;
+  --fw-carbon: #252722;
+  --fw-surface: #fcfaf5;
+  --fw-wash: #ebe6dc;
+  --fw-line: #cbc4b6;
+  --fw-muted: #595d53;
+  --fw-coral: #a64236;
+  --fw-coral-strong: #86332c;
+  --fw-coral-wash: #f3e2db;
+  --fw-blue: #375b73;
+  --fw-blue-wash: #e5edf0;
+  --fw-pine: #416754;
+  --fw-pine-wash: #e5ece2;
+  --fw-gold-wash: #eee6d1;
+  --fw-plum-wash: #ebe4f0;
+}

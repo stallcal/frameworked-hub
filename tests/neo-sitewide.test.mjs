@@ -70,7 +70,7 @@ test("global spacing and inset footer polish preserve page layout and metadata",
   assert.match(base, /class="footer-version"/);
   assert.match(base, /class="footer-back-top"/);
   assert.match(base, /site\.Params\.uiVersion/);
-  assert.match(config, /uiVersion: "0\.1\.4"/);
+  assert.match(config, /uiVersion: "0\.2\.0"/);
   assert.match(polish, /\.interior \.fw-reading-room-hero/);
   assert.match(polish, /\.about-page \.fw-about-hero/);
   assert.match(polish, /\.tools-page \.tools-intro/);

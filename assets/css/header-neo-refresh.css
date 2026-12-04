@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
   gap: clamp(18px, 2.5vw, 38px);
-  border-bottom: 2px solid var(--fw-neo-stroke, #1C3049);
+  border-bottom: 2px solid var(--fw-neo-stroke, var(--fw-carbon));
   position: relative;
   z-index: 20;
 }
@@ -84,7 +84,7 @@
 @media (hover:hover) {
   .fw-design-header .fw-primary-nav a:not([aria-current]):hover {
     color: var(--blue);
-    background: #eaf1f9;
+    background: var(--fw-wash);
     border-color: var(--navy);
     box-shadow: 3px 3px 0 var(--navy);
   }

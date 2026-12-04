@@ -1,0 +1,67 @@
+/* Site chrome only. Figure colors and interaction styles stay with each tool. */
+.site-header .brand-period,
+.footer-wordmark span { color: inherit; }
+.fw-design-header .fw-primary-nav a[aria-current],
+.fw-design-header .fw-mobile-menu nav a[aria-current] {
+  background: var(--fw-coral-wash);
+  color: var(--fw-carbon);
+}
+.fw-design-header .fw-mobile-menu[open] summary {
+  background: var(--fw-carbon);
+  color: var(--fw-paper);
+}
+.home .fw-neo-hero {
+  gap: clamp(28px, 5vw, 88px);
+  padding-block: clamp(34px, 5vw, 72px) clamp(32px, 4vw, 56px);
+}
+.home .fw-neo-hero h1 span { display: block; color: inherit; }
+.home .fw-neo-hero h1 .fw-hero-accent { color: var(--fw-coral); }
+.home .fw-neo-hero-art {
+  isolation: isolate;
+  min-height: 0;
+  width: min(100% - 8px, 470px);
+  aspect-ratio: 1;
+  justify-self: center;
+  padding: 0;
+  background: var(--fw-surface);
+  border: 2px solid var(--fw-carbon);
+  border-radius: 5px;
+  box-shadow: 6px 6px 0 var(--fw-carbon);
+}
+.home .fw-neo-art-backdrop {
+  clip-path: none;
+  opacity: 1;
+  inset: 0;
+  background-image: radial-gradient(var(--fw-line) .8px, transparent .8px);
+  background-size: 18px 18px;
+  background-color: transparent;
+  mask-image: radial-gradient(ellipse, transparent 45%, #000 85%);
+}
+.home .fw-neo-hero-art img { width: 94%; max-width: none; max-height: none; filter: none; }
+.home .fw-neo-feature-card {
+  background: var(--fw-surface);
+  box-shadow: 5px 5px 0 var(--fw-carbon);
+}
+.home .fw-feature-bragg .fw-feature-visual { background: var(--fw-coral-wash); }
+.home .fw-feature-wave .fw-feature-visual { background: var(--fw-blue-wash); }
+.home .fw-feature-visual { border-radius: 3px; }
+.home .fw-topic-card { background: var(--fw-surface); }
+.home .fw-topic-card:nth-child(1) { --topic-wash: var(--fw-blue-wash); }
+.home .fw-topic-card:nth-child(2) { --topic-wash: var(--fw-plum-wash); }
+.home .fw-topic-card:nth-child(3) { --topic-wash: var(--fw-gold-wash); }
+.home .fw-topic-card:nth-child(4) { --topic-wash: var(--fw-pine-wash); }
+.home .fw-topic-card:hover { background: var(--topic-wash, var(--fw-wash)); }
+.page-heading h1, .article-heading h1, .tools-intro h1, .explore-layout h1 { color: var(--fw-carbon); }
+@media (max-width: 560px) {
+  .home .fw-neo-hero h1 span { display: inline; }
+  .home .fw-neo-hero h1 span + span::before { content: " "; white-space: pre; }
+  .home .fw-neo-hero-art { width: min(92%, 285px); }
+  .home .fw-neo-hero { gap: 26px; }
+}
+@media (max-width: 375px) {
+  .home .fw-neo-section-heading h2 {
+    flex-shrink: 1;
+    min-width: 0;
+    font-size: clamp(26px, 8vw, 31px);
+  }
+}

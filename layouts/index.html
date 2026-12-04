@@ -2,7 +2,7 @@
 <section class="fw-neo-hero" aria-labelledby="hero-title">
   <div class="fw-neo-hero-copy">
     <p class="design-eyebrow"><span class="mini-rule" aria-hidden="true"></span> EXPLORING CHEMISTRY / FRAMEWORKED</p>
-    <h1 id="hero-title">A closer look at<br> what matter<br> <span>can become.</span></h1>
+    <h1 id="hero-title"><span>A closer look at</span><span>what matter</span><span class="fw-hero-accent">can become.</span></h1>
     <p class="fw-neo-hero-deck">Interactive explorers, visual explanations, and curated resources for chemistry, materials, and the environment.</p>
     <div class="fw-neo-hero-actions">
       <a class="editorial-button fw-neo-primary-action" href="{{ "/tools/" | relURL }}">Explore the tools <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></a>
@@ -11,12 +11,7 @@
   </div>
   <div class="fw-neo-hero-art" aria-label="Frameworked geometric framework mark">
     <div class="fw-neo-art-backdrop" aria-hidden="true"></div>
-    {{ with resources.Get "images/frameworked-logo-hd.png" }}
-    <img src="{{ .RelPermalink }}" alt="" width="1024" height="1024" decoding="async" fetchpriority="high">
-    {{ else }}
-    <img src="{{ "/images/frameworked-hero-png.png" | relURL }}" alt="" width="360" height="500" decoding="async" fetchpriority="high">
-    {{ end }}
-    <span class="fw-neo-art-caption">FRAMEWORKED / A BUILDING-BLOCK MOTIF</span>
+    <img src="{{ "/images/frameworked-b8.svg" | relURL }}" alt="" width="1024" height="1024" decoding="async" fetchpriority="high">
   </div>
 </section>
 

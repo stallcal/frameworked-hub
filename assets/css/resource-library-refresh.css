@@ -9,7 +9,7 @@
 }
 .resource-library .explore-breadcrumb {
   margin: 0 0 clamp(18px, 2.3vw, 28px);
-  color: #40536b;
+  color: var(--fw-muted);
   font: 700 13px/1.5 'Courier New', monospace;
   letter-spacing: .035em;
 }
@@ -87,14 +87,14 @@
 .resource-library .fw-resource-summary-stats span {
   display: block;
   margin-top: 3px;
-  color: #d6e4f3;
+  color: var(--fw-line);
   font: 700 12px/1.35 'Courier New', monospace;
 }
 .resource-library .fw-resource-summary > p:last-child {
   margin: 0;
   padding-top: 15px;
   border-top: 1px solid #9cbbdc;
-  color: #e0eaf6;
+  color: var(--fw-wash);
   font: 400 16px/1.5 'Libron', Georgia, serif;
 }
 
@@ -118,7 +118,7 @@
 .resource-library .resource-topic-help {
   max-width: 350px;
   margin: 0;
-  color: #3e5066;
+  color: var(--fw-muted);
   font: 400 17px/1.5 'Libron', Georgia, serif;
 }
 .resource-library .topic-grid {
@@ -140,7 +140,7 @@
 }
 .resource-library .topic-card:hover {
   border-color: var(--navy);
-  background: #eaf1f9;
+  background: var(--fw-wash);
   color: var(--navy);
 }
 .resource-library .topic-card-kicker {
@@ -161,7 +161,7 @@
   border-top: 3px solid var(--navy);
 }
 .resource-library .resource-section-note {
-  color: #3e5066;
+  color: var(--fw-muted);
   max-width: 325px;
   font-size: 16px;
   line-height: 1.5;
@@ -174,7 +174,7 @@
   border: 2px solid var(--navy);
   border-radius: 3px;
   box-shadow: 5px 5px 0 var(--navy);
-  background: #eaf1f9;
+  background: var(--fw-wash);
 }
 .resource-library .resource-filters label {
   gap: 9px;
@@ -238,7 +238,7 @@
 }
 .resource-library .resource-group-heading p {
   margin-top: 6px;
-  color: #40536b;
+  color: var(--fw-muted);
   font: 400 17px/1.45 'Libron', Georgia, serif;
 }
 .resource-library .resource-group-size {
@@ -307,7 +307,7 @@
   max-width: 900px;
   padding: 16px 20px;
   border-left: 4px solid var(--blue);
-  background: #eaf1f9;
+  background: var(--fw-wash);
 }
 .resource-library .resource-empty {
   padding: 24px;
@@ -399,7 +399,7 @@
   overflow: hidden;
   border: 2px solid var(--navy);
   border-radius: 50%;
-  background: #eaf1f9;
+  background: var(--fw-wash);
   color: var(--navy);
   flex: none;
 }

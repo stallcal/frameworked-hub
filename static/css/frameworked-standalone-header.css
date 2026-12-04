@@ -98,3 +98,5 @@
   .bragg-compact .fw-site-nav { gap: 22px; }
   .bragg-compact .fw-site-nav a { font-size: 15px; }
 }
+
+.fw-site-brand .fw-brand-period { color: inherit; }

@@ -1,0 +1,4 @@
+# Frameworked UI brand
+The social identity now feeds the website via `static/css/frameworked-brand.css`: Warm Paper (#F2EFE7), Carbon (#252722), a light paper panel, and soft accents. The homepage and headers use the approved eight-node B8 SVG and the wordmark stays monochrome, including its period. Keep color decorative on marks, section washes, and editorial accents. Use the darker coral, blue, and pine companions when color carries text. Keep scientific color encodings separate (including atom colors and chart legends), and check schematic labels and interactive focus states on narrow screens. Existing routes and calculations are intentionally not part of the branding change.
+
+The wide Warm Paper banner is adapted to a 1200 × 630 social-sharing card. It is not repeated inside the page header. Raster favicons and touch icons come from the approved charcoal-backed B8 avatar.

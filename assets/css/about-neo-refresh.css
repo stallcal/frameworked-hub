@@ -21,7 +21,7 @@
 }
 .fw-about-hero h1 span { color: var(--red); }
 .fw-about-deck {
-  color: #40566e;
+  color: var(--fw-muted);
   font: 400 clamp(20px, 1.8vw, 25px)/1.43 'Libron', Georgia, serif;
   max-width: 580px;
   margin: 0;
@@ -43,8 +43,8 @@
 }
 .fw-about-primary { color: #fff; background: var(--red); }
 .fw-about-secondary { color: var(--navy); background: #fff; }
-.fw-about-primary:hover { color: #fff; background: #822f27; }
-.fw-about-secondary:hover { color: var(--blue); background: #eaf1f9; }
+.fw-about-primary:hover { color: #fff; background: var(--fw-coral-strong); }
+.fw-about-secondary:hover { color: var(--blue); background: var(--fw-wash); }
 .fw-about-actions .fw-arrow-icon { display: block; width: 19px; height: 19px; }
 .fw-about-feature {
   display: flex;
@@ -63,7 +63,7 @@
 .fw-about-feature-statement strong { display: block; color: #fff; font: 700 clamp(27px, 2.6vw, 43px)/1.12 'Libron', Georgia, serif; letter-spacing: -.03em; }
 .fw-about-feature-statement strong:nth-child(2) { color: #a6c4e8; }
 .fw-about-feature-statement strong:nth-child(3) { color: #f2b6ad; }
-.fw-about-feature>p { margin: 0; max-width: 440px; color: #d7e4f2; font: 400 18px/1.5 'Libron', Georgia, serif; }
+.fw-about-feature>p { margin: 0; max-width: 440px; color: var(--fw-line); font: 400 18px/1.5 'Libron', Georgia, serif; }
 .fw-about-feature-footer { padding-top: 18px; border-top: 1px solid #63809e; color: #b9d4ee; font: 700 10px/1.5 'Courier New', monospace; letter-spacing: .04em; }
 .fw-about-story {
   display: grid;
@@ -80,7 +80,7 @@
   letter-spacing: -.04em;
 }
 .fw-about-story-label>p:last-child { max-width: 290px; color: #50647a; font-size: 18px; line-height: 1.5; }
-.fw-about-content { min-width: 0; font-size: 19px; line-height: 1.67; color: #40566e; }
+.fw-about-content { min-width: 0; font-size: 19px; line-height: 1.67; color: var(--fw-muted); }
 .fw-about-content>p:first-child { font-size: clamp(21px, 2vw, 27px); color: var(--navy); line-height: 1.47; }
 .fw-about-content h2 {
   color: var(--navy);
@@ -100,7 +100,7 @@
   font-weight: 700; font-size: 17px; line-height: 1.2; text-decoration: none;
   overflow-wrap: anywhere;
 }
-.fw-about-content li a:hover { background: #eaf1f9; }
+.fw-about-content li a:hover { background: var(--fw-wash); }
 .fw-about-next { padding: clamp(48px, 6vw, 83px) 0 38px; }
 .fw-about-next-intro h2 {
   margin: 15px 0 26px; color: var(--navy);
@@ -119,7 +119,7 @@
 .fw-about-next-links a:nth-child(2) { box-shadow: 6px 6px 0 var(--red); }
 .fw-about-next-number { grid-column: 1 / -1; color: var(--red); font: 700 11px/1.35 'Courier New', monospace; letter-spacing: .08em; }
 .fw-about-next-links strong { font: 700 clamp(25px, 2.35vw, 33px)/1.14 'Libron', Georgia, serif; letter-spacing: -.025em; }
-.fw-about-next-links small { grid-column: 1; font: 400 17px/1.4 'Libron', Georgia, serif; color: #4b6179; }
+.fw-about-next-links small { grid-column: 1; font: 400 17px/1.4 'Libron', Georgia, serif; color: var(--fw-muted); }
 .fw-about-next-arrow { grid-column: 2; grid-row: 2 / 4; align-self: center; }
 .fw-about-next-arrow .fw-arrow-icon { width: 23px; height: 23px; }
 .fw-about a:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; }

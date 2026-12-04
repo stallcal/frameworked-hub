@@ -11,13 +11,13 @@
   font-display: swap;
 }
 :root {
-  --blue: #084b9e;
-  --paper: #f7f9fc;
-  --navy: #1c3049;
+  --blue: var(--fw-blue);
+  --paper: var(--fw-paper);
+  --navy: var(--fw-carbon);
   --ink: #404040;
   --green: #089e4b;
-  --red: #9e382e;
-  --line: #c4ceda;
+  --red: var(--fw-coral);
+  --line: var(--fw-line);
 }
 * {
   box-sizing: border-box;
