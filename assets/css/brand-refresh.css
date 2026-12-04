@@ -230,3 +230,31 @@
 .home .home-section h2 em,
 .fw-about .fw-about-hero h1 span { color: var(--fw-pine); }
 .fw-about .fw-about-feature { box-shadow: 6px 6px 0 #bba8d6; }
+
+/* Keep external channels distinct from the internal links below. */
+.site-footer .footer-social { display: grid; gap: 9px; align-content: start; }
+.site-footer .footer-social p {
+  color: var(--fw-carbon);
+  font: 700 15px/1.25 'Libron', Georgia, serif;
+}
+.site-footer .footer-social nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-footer .footer-social nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 11px;
+  background: var(--fw-paper);
+  color: var(--fw-carbon);
+  border: 1px solid var(--fw-carbon);
+  border-radius: 3px;
+  font: 700 14px/1.25 'Libron', Georgia, serif;
+  white-space: nowrap;
+}
+.site-footer .footer-social nav a:is(:hover, :focus-visible) {
+  background: var(--fw-accent-sage);
+  color: var(--fw-carbon);
+}
+.site-footer .footer-social nav a:focus-visible {
+  outline: 2px solid var(--fw-carbon);
+  outline-offset: 3px;
+}
