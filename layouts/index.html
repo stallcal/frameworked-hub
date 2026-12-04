@@ -1,7 +1,6 @@
 {{ define "main" }}
 <section class="fw-neo-hero" aria-labelledby="hero-title">
   <div class="fw-neo-hero-copy">
-    <p class="design-eyebrow"><span class="mini-rule" aria-hidden="true"></span> EXPLORING CHEMISTRY / FRAMEWORKED</p>
     <h1 id="hero-title"><span>A closer look at</span><span>what matter</span><span class="fw-hero-accent">can become.</span></h1>
     <p class="fw-neo-hero-deck">Interactive explorers, visual explanations, and curated resources for chemistry, materials, and the environment.</p>
     <div class="fw-neo-hero-actions">
@@ -18,31 +17,30 @@
 <section class="fw-neo-featured" aria-labelledby="fw-featured-title">
   <div class="fw-neo-section-heading">
     <h2 id="fw-featured-title">Featured explorers</h2>
-    <p>Explore the science by changing a parameter and seeing what happens.</p>
   </div>
   <div class="fw-neo-featured-grid">
     <a class="fw-neo-feature-card fw-feature-bragg" data-tool-family="crystallography" href="{{ "/tools/bragg/" | relURL }}" aria-label="Open Bragg's law explorer">
       <span class="fw-feature-visual" aria-hidden="true">
         <svg viewBox="0 0 300 220" focusable="false">
           <g stroke="#9E382E" stroke-width="3" fill="none"><path d="M24 108H277M24 148H277M24 188H277"/></g>
-          <g fill="#9E382E" stroke="#1C3049" stroke-width="1.9">
+          <g fill="#9E382E" stroke="#252722" stroke-width="1.9">
             <circle cx="40" cy="108" r="6"/><circle cx="85" cy="108" r="6"/><circle cx="130" cy="108" r="6"/><circle cx="175" cy="108" r="6"/><circle cx="220" cy="108" r="6"/><circle cx="265" cy="108" r="6"/>
             <circle cx="40" cy="148" r="6"/><circle cx="85" cy="148" r="6"/><circle cx="130" cy="148" r="6"/><circle cx="175" cy="148" r="6"/><circle cx="220" cy="148" r="6"/><circle cx="265" cy="148" r="6"/>
             <circle cx="40" cy="188" r="6"/><circle cx="85" cy="188" r="6"/><circle cx="130" cy="188" r="6"/><circle cx="175" cy="188" r="6"/><circle cx="220" cy="188" r="6"/><circle cx="265" cy="188" r="6"/>
           </g>
-          <g stroke="#084B9E" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M55 16L150 108L246 16"/></g>
-          <g fill="#084B9E"><path d="M55 16L62 41L76 28Z"/><path d="M246 16L221 28L235 42Z"/></g>
-          <path d="M150 108V23" stroke="#1C3049" stroke-width="2" stroke-dasharray="5 5"/>
-          <path d="M132 91Q119 64 131 46M168 91Q181 64 169 46" fill="none" stroke="#1C3049" stroke-width="2"/>
-          <text x="109" y="64" fill="#1C3049" font-size="17" font-family="Georgia,serif">θ</text>
-          <text x="185" y="64" fill="#1C3049" font-size="17" font-family="Georgia,serif">θ</text>
-          <path d="M14 108V148M8 108H20M8 148H20" stroke="#084B9E" stroke-width="2" fill="none"/>
-          <text x="3" y="132" fill="#084B9E" font-size="14" font-family="Georgia,serif">d</text>
-          <text x="148" y="211" text-anchor="middle" fill="#526A82" font-size="10" font-family="monospace">PLANE STACK / SCHEMATIC</text>
+          <g stroke="#375B73" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M55 16L150 108L246 16"/></g>
+          <g fill="#375B73"><path d="M55 16L62 41L76 28Z"/><path d="M246 16L221 28L235 42Z"/></g>
+          <path d="M150 108V23" stroke="#252722" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M132 91Q119 64 131 46M168 91Q181 64 169 46" fill="none" stroke="#252722" stroke-width="2"/>
+          <text x="109" y="64" fill="#252722" font-size="17" font-family="Georgia,serif">θ</text>
+          <text x="185" y="64" fill="#252722" font-size="17" font-family="Georgia,serif">θ</text>
+          <path d="M14 108V148M8 108H20M8 148H20" stroke="#375B73" stroke-width="2" fill="none"/>
+          <text x="3" y="132" fill="#375B73" font-size="14" font-family="Georgia,serif">d</text>
+          <text x="148" y="211" text-anchor="middle" fill="#595D53" font-size="10" font-family="monospace">PLANE STACK / SCHEMATIC</text>
         </svg>
       </span>
       <span class="fw-feature-copy">
-        <span class="fw-feature-eyebrow">01 / DIFFRACTION</span>
+        <span class="fw-feature-eyebrow">DIFFRACTION</span>
         <strong>Bragg explorer</strong>
         <span class="fw-feature-description">Scan diffraction angles to see where an idealized plane stack reinforces scattered waves.</span>
         <span class="fw-feature-open">Open explorer <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></span>
@@ -52,15 +50,15 @@
     <a class="fw-neo-feature-card fw-feature-wave" data-tool-family="quantum" href="{{ "/tools/wave-interference/" | relURL }}" aria-label="Open Wave Interference Explorer">
       <span class="fw-feature-visual" aria-hidden="true">
         <svg viewBox="0 0 300 220" focusable="false">
-          <path d="M20 20C36 2 52 2 68 20S100 38 116 20S148 2 164 20S196 38 212 20S244 2 260 20S276 38 290 20" fill="none" stroke="#084B9E" stroke-width="4"/>
-          <text x="26" y="70" fill="#1C3049" font-size="22" font-weight="700">+</text>
+          <path d="M20 20C36 2 52 2 68 20S100 38 116 20S148 2 164 20S196 38 212 20S244 2 260 20S276 38 290 20" fill="none" stroke="#375B73" stroke-width="4"/>
+          <text x="26" y="70" fill="#252722" font-size="22" font-weight="700">+</text>
           <path d="M20 96C36 78 52 78 68 96S100 114 116 96S148 78 164 96S196 114 212 96S244 78 260 96S276 114 290 96" fill="none" stroke="#9E382E" stroke-width="4"/>
-          <text x="26" y="142" fill="#1C3049" font-size="22" font-weight="700">=</text>
+          <text x="26" y="142" fill="#252722" font-size="22" font-weight="700">=</text>
           <path d="M20 178C36 142 52 142 68 178S100 214 116 178S148 142 164 178S196 214 212 178S244 142 260 178S276 214 290 178" fill="none" stroke="#089E4B" stroke-width="5"/>
         </svg>
       </span>
       <span class="fw-feature-copy">
-        <span class="fw-feature-eyebrow">02 / WAVES</span>
+        <span class="fw-feature-eyebrow">WAVES</span>
         <strong>Wave interference</strong>
         <span class="fw-feature-description">Change the phase difference between coherent waves and watch their resultant change.</span>
         <span class="fw-feature-open">Open explorer <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></span>
@@ -70,18 +68,18 @@
     <a class="fw-neo-feature-card fw-feature-wave" data-tool-family="spectroscopy" href="{{ "/tools/normal-modes/" | relURL }}" aria-label="Open Molecular Normal Mode Explorer">
       <span class="fw-feature-visual" aria-hidden="true">
         <svg viewBox="0 0 300 220" focusable="false">
-          <g stroke="#1C3049" stroke-width="7" stroke-linecap="round">
+          <g stroke="#252722" stroke-width="7" stroke-linecap="round">
             <path d="M82 100H130M82 116H130M170 100H218M170 116H218"/>
           </g>
-          <circle cx="62" cy="108" r="29" fill="#9E382E" stroke="#1C3049" stroke-width="4"/>
-          <circle cx="150" cy="108" r="22" fill="#34465B" stroke="#1C3049" stroke-width="4"/>
-          <circle cx="238" cy="108" r="29" fill="#9E382E" stroke="#1C3049" stroke-width="4"/>
-          <path d="M56 58Q150 21 244 58" stroke="#084B9E" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
-          <text x="150" y="204" fill="#526A82" text-anchor="middle" font-size="11" font-family="monospace">CO₂ / ILLUSTRATIVE STRUCTURE</text>
+          <circle cx="62" cy="108" r="29" fill="#9E382E" stroke="#252722" stroke-width="4"/>
+          <circle cx="150" cy="108" r="22" fill="#34465B" stroke="#252722" stroke-width="4"/>
+          <circle cx="238" cy="108" r="29" fill="#9E382E" stroke="#252722" stroke-width="4"/>
+          <path d="M56 58Q150 21 244 58" stroke="#65497C" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+          <text x="150" y="204" fill="#595D53" text-anchor="middle" font-size="11" font-family="monospace">CO₂ / ILLUSTRATIVE STRUCTURE</text>
         </svg>
       </span>
       <span class="fw-feature-copy">
-        <span class="fw-feature-eyebrow">02 / SPECTROSCOPY</span>
+        <span class="fw-feature-eyebrow">SPECTROSCOPY</span>
         <strong>Molecular normal modes</strong>
         <span class="fw-feature-description">Animate molecular vibrations and explore mode counting and IR/Raman activity.</span>
         <span class="fw-feature-open">Open explorer <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></span>
@@ -117,9 +115,9 @@
 </section>
 
 {{ $published := where (partial "readings.html" .) "Draft" false }}
-{{ with first 1 (where $published "Params.featured" true) }}<section class="home-section" aria-labelledby="featured-title"><p class="design-eyebrow">THE READING ROOM / FEATURED</p><h2 id="featured-title">Featured <em>story.</em></h2>{{ range . }}{{ partial "content-card.html" . }}{{ end }}</section>{{ end }}
+{{ with first 1 (where $published "Params.featured" true) }}<section class="home-section" aria-labelledby="featured-title"><h2 id="featured-title">Featured <em>story.</em></h2>{{ range . }}{{ partial "content-card.html" . }}{{ end }}</section>{{ end }}
 {{ with site.GetPage (printf "/series/%s" site.Params.startSeries) }}{{ $stories := sort (intersect .Pages $published) "Params.series_order" "asc" }}{{ with $stories }}<section class="home-section" aria-labelledby="start-title"><p class="design-eyebrow">A GOOD PLACE TO BEGIN</p><h2 id="start-title">Start <em>here.</em></h2><p class="section-intro">An introduction to MOFs, one question at a time.</p>{{ range first 3 . }}{{ partial "content-card.html" . }}{{ end }}</section>{{ end }}{{ end }}
-{{ with $published }}<section class="home-section" aria-labelledby="latest-title"><p class="design-eyebrow">THE READING ROOM / LATEST</p><h2 id="latest-title">Latest <em>stories.</em></h2>{{ range first 3 .ByDate.Reverse }}{{ partial "content-card.html" . }}{{ end }}</section>{{ end }}
-{{ with where (where site.RegularPages "Section" "explore") "Draft" false }}<section class="home-section" aria-labelledby="explore-title"><p class="design-eyebrow">STRUCTURE STUDIES</p><h2 id="explore-title">Explore the <em>structures.</em></h2>{{ range first 2 .ByTitle }}{{ partial "content-card.html" . }}{{ end }}</section>{{ end }}
+{{ with $published }}<section class="home-section" aria-labelledby="latest-title"><h2 id="latest-title">Latest <em>stories.</em></h2>{{ range first 3 .ByDate.Reverse }}{{ partial "content-card.html" . }}{{ end }}</section>{{ end }}
+{{ with where (where site.RegularPages "Section" "explore") "Draft" false }}<section class="home-section" aria-labelledby="explore-title"><h2 id="explore-title">Explore the <em>structures.</em></h2>{{ range first 2 .ByTitle }}{{ partial "content-card.html" . }}{{ end }}</section>{{ end }}
 
 {{ end }}

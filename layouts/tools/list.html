@@ -2,7 +2,7 @@
 {{ $style := resources.Get "labs/style.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 {{ end }}
 {{ define "main" }}
-<section class="tools-intro" aria-labelledby="tools-title"><div><p class="design-eyebrow">THE WORKBENCH / FRAMEWORKED</p><h1 id="tools-title">Scientific<br>tools.</h1></div><p>Change a parameter, explore a model, and see how the relationships unfold. Calculators and visual explorers for chemistry and materials.</p></section>
+<section class="tools-intro" aria-labelledby="tools-title"><div><h1 id="tools-title">Scientific tools</h1></div><p>Calculators and interactive models for chemistry and materials science.</p></section>
 <div class="mini-tools fw-neo-workbench" aria-label="Scientific tools by subject">
 {{ range site.Data.workbench.groups }}
 <section class="workbench-group" id="{{ .id }}" data-tool-family="{{ .id }}" aria-labelledby="workbench-{{ .id }}-title">
@@ -25,7 +25,7 @@
 </section>
 {{ end }}
 <aside class="workbench-secondary" data-tool-family="quantum" aria-labelledby="quantum-explorers-title">
-  <div><p class="design-eyebrow">EARLY EXPLORATIONS</p><h2 id="quantum-explorers-title">Quantum &amp; Wave Models</h2><p>Explore simplified relationships in quantum mechanics, molecular spectroscopy, and waves. These earlier models are collected separately as we develop more complete explanations.</p></div>
+  <div><h2 id="quantum-explorers-title">Quantum &amp; Wave Models</h2><p>Introductory models of orbitals, energy levels, and wave interference.</p></div>
   <a class="editorial-button" href="{{ "/tools/quantum/" | relURL }}">Browse quantum models <span aria-hidden="true">{{ partial "frameworked-arrow.html" . }}</span></a>
 </aside>
 </div>

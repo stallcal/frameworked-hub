@@ -134,3 +134,58 @@
   .tools-page .fw-neo-workbench [data-tool-family] .mini-tool-art,
   .tools-page .fw-neo-workbench[data-tool-family] .mini-tool-art { padding: 6px; }
 }
+
+/* Quiet editorial hierarchy. Keep the figure type and tool numerics independent. */
+.explore-layout,
+.explore-layout :is(input, select, button, h1 em) { font-family: 'Libron', Georgia, serif; }
+.explore-layout .fw-resource-hero { display: block; padding-bottom: clamp(28px, 4vw, 48px); }
+.explore-layout .explore-lead h1 { color: var(--fw-carbon); }
+.explore-layout .explore-lead p:last-child,
+.explore-layout .fw-resource-hero-copy p:last-child,
+.explore-layout .explore-destination-body > span,
+.explore-layout .explore-destination-body small { color: var(--fw-muted); }
+.explore-layout .explore-destination[data-explore-destination] {
+  grid-template-rows: auto;
+  gap: 12px;
+  align-content: center;
+  min-height: clamp(140px, 18vw, 200px);
+  box-shadow: 5px 5px 0 var(--fw-carbon);
+}
+[data-explore-destination="library"] { --fw-topic-wash: var(--fw-plum-wash); --fw-topic-ink: #65497c; }
+[data-explore-destination="atlas"] { --fw-topic-wash: var(--fw-pine-wash); --fw-topic-ink: var(--fw-pine); }
+.explore-layout .explore-destination[data-explore-destination] { background: var(--fw-topic-wash); }
+.explore-layout .explore-destination[data-explore-destination] .explore-destination-arrow { color: var(--fw-topic-ink); }
+
+[data-topic="mofs"], [data-topic="engineering"] { --fw-topic-wash: #dce9f4; --fw-topic-ink: var(--fw-blue); }
+[data-topic="pfas"], [data-topic="climate"] { --fw-topic-wash: var(--fw-pine-wash); --fw-topic-ink: var(--fw-pine); }
+[data-topic="crystallography"] { --fw-topic-wash: var(--fw-coral-wash); --fw-topic-ink: var(--fw-coral); }
+[data-topic="chemistry"], [data-topic="mathematics"] { --fw-topic-wash: var(--fw-gold-wash); --fw-topic-ink: #75560f; }
+[data-topic="physics"], [data-topic="space"] { --fw-topic-wash: var(--fw-plum-wash); --fw-topic-ink: #65497c; }
+.explore-layout .topic-grid .topic-card[data-topic] {
+  min-height: clamp(94px, 13vw, 124px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  grid-template-rows: auto;
+  padding: 16px 45px 16px 16px;
+  box-shadow: 4px 4px 0 var(--fw-carbon);
+  background: var(--fw-topic-wash, var(--fw-surface));
+}
+.explore-layout .topic-card[data-topic] .topic-arrow {
+  color: var(--fw-topic-ink, var(--fw-muted));
+  top: 50%;
+  transform: translateY(-50%);
+}
+.explore-layout .explore-breadcrumb a,
+.explore-layout .resource-entry-title span,
+.explore-layout .resource-entry-title:hover { color: var(--fw-pine); }
+.explore-layout .resource-doi,
+.explore-layout .resource-count,
+.explore-layout .resource-entry-meta { color: var(--fw-muted); }
+.explore-layout .resource-filters label { letter-spacing: .018em; }
+.explore-layout .resource-filters .resource-reset { background: var(--fw-pine); color: #fff; }
+.fw-about .fw-about-feature { min-height: clamp(230px, 26vw, 362px); justify-content: center; }
+.fw-about .fw-about-feature-statement strong:nth-child(2) { color: #9ac7ab; }
+.fw-about .fw-about-feature-statement strong:nth-child(3) { color: #bba8d6; }
+.fw-reading-room .fw-reading-room-feature { min-height: 0; align-content: center; }
+.fw-about .fw-about-next-links a { grid-template-columns: minmax(0, 1fr) auto; }
