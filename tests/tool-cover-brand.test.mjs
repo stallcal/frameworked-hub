@@ -23,3 +23,7 @@ test('both feature covers and directory cards use the same scoped family hook',(
  assert.match(read('layouts/partials/tool-link.html'),/var\(--fw-cover-ink,/);
  assert.match(css,/\.mini-tool-art[^{}]*\{[\s\S]*?background: var\(--fw-cover-wash\)/);
 });
+
+test('feature buttons keep white text on the dark family accent',()=>{
+ assert.match(css,/\.fw-feature-open \{\s*background: var\(--fw-cover-ink\);\s*color: #fff;/);
+});

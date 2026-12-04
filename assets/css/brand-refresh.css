@@ -79,8 +79,11 @@
   border: 1px solid color-mix(in srgb, var(--fw-cover-ink) 28%, var(--fw-cover-wash));
   padding: clamp(8px, 1.1vw, 18px);
 }
-.home .fw-neo-feature-card[data-tool-family] .fw-feature-eyebrow,
-.home .fw-neo-feature-card[data-tool-family] .fw-feature-open { color: var(--fw-cover-ink); }
+.home .fw-neo-feature-card[data-tool-family] .fw-feature-eyebrow { color: var(--fw-cover-ink); }
+.home .fw-neo-feature-card[data-tool-family] .fw-feature-open {
+  background: var(--fw-cover-ink);
+  color: #fff;
+}
 .tools-page .fw-neo-workbench [data-tool-family] .chapter-link,
 .tools-page .fw-neo-workbench[data-tool-family] .chapter-link {
   grid-template-columns: clamp(78px, 8vw, 123px) minmax(0, 1fr) 22px;
