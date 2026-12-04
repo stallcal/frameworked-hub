@@ -188,7 +188,7 @@
 [data-nav-tone="home"] { --fw-nav-accent: var(--fw-accent-sage); }
 [data-nav-tone="tools"] { --fw-nav-accent: var(--fw-accent-sky); }
 [data-nav-tone="explore"] { --fw-nav-accent: var(--fw-accent-lilac); }
-[data-nav-tone="about"] { --fw-nav-accent: var(--fw-accent-ochre); }
+[data-nav-tone="about"] { --fw-nav-accent: var(--fw-accent-coral); }
 .fw-design-header :is(.fw-primary-nav, .fw-mobile-menu) a[data-nav-tone] {
   color: var(--fw-carbon);
   background: color-mix(in srgb, var(--fw-nav-accent) 65%, var(--fw-paper));
