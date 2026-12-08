@@ -248,8 +248,9 @@
 .explore-layout .explore-lead h1,
 .resource-library .fw-resource-hero h1,
 .tools-page .tools-intro h1,
-.tools-page .quantum-intro h1,
-.fw-about .fw-about-hero h1 { font-size: var(--fw-type-page); }
+.tools-page .quantum-intro h1 { font-size: var(--fw-type-page); }
+
+.fw-about .fw-about-hero h1 { font-size: clamp(1.875rem, 6.5vw, 4rem); }
 
 .interior .article-heading h1 { font-size: var(--fw-type-article); }
 
