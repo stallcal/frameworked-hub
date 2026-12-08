@@ -230,3 +230,33 @@
 .home .home-section h2 em,
 .fw-about .fw-about-hero h1 span { color: var(--fw-pine); }
 .fw-about .fw-about-feature { box-shadow: 6px 6px 0 #bba8d6; }
+
+
+/* Shared editorial type scale. Keep the homepage a step above interior
+   titles and leave reading sizes, navigation, and tool controls unchanged. */
+.site-shell {
+  --fw-type-hero: clamp(2.25rem, 1.6rem + 3.15vw, 4.5rem);
+  --fw-type-page: clamp(2rem, 1.4rem + 3vw, 4.125rem);
+  --fw-type-article: clamp(2rem, 1.45rem + 2.55vw, 3.75rem);
+  --fw-type-section: clamp(1.75rem, 1.45rem + 1.15vw, 2.5rem);
+}
+
+.home .fw-neo-hero h1 { font-size: var(--fw-type-hero); }
+
+.interior .page-heading h1,
+.interior .fw-reading-room-copy h1,
+.explore-layout .explore-lead h1,
+.resource-library .fw-resource-hero h1,
+.tools-page .tools-intro h1,
+.tools-page .quantum-intro h1 { font-size: var(--fw-type-page); }
+
+.fw-about .fw-about-hero h1 { font-size: clamp(1.875rem, 6.5vw, 4rem); }
+
+.interior .article-heading h1 { font-size: var(--fw-type-article); }
+
+.home .fw-neo-section-heading h2,
+.interior .collection-section > h2,
+.tools-page .workbench-group-heading h2,
+.tools-page .workbench-secondary h2,
+.explore-layout .explore-featured h2,
+.resource-library .resource-section-top h2 { font-size: var(--fw-type-section); }
