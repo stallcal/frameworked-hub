@@ -32,17 +32,11 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  gap: 4px;
 }
 .fw-design-header .fw-brand-text strong {
   color: var(--navy);
   font: 700 clamp(26px, 2.65vw, 38px)/1.04 'Libron', Georgia, serif;
   letter-spacing: -.052em;
-}
-.fw-design-header .fw-brand-text small {
-  color: var(--navy);
-  font: 700 10px/1.25 'Courier New', monospace;
-  letter-spacing: .025em;
 }
 .fw-design-header .fw-primary-nav {
   display: flex;
@@ -90,9 +84,6 @@
   }
 }
 .fw-design-header .fw-mobile-menu { display:none; }
-@media (max-width: 1210px) {
-  .fw-design-header .fw-brand-text small { display:none; }
-}
 @media (max-width: 900px) {
   .fw-design-header {
     min-height: 70px;
