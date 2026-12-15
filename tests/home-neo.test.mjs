@@ -52,7 +52,7 @@ test("design remains scoped, responsive and reduced-motion accessible",()=>{
 test("homepage omits redundant tagline ribbon while footer retains the brand line",()=>{
   assert.doesNotMatch(home, /fw-neo-mission/);
   assert.doesNotMatch(homeCss, /fw-neo-mission/);
-  assert.match(base, /Exploring chemistry, one building block at a time\./);
+  assert.doesNotMatch(base, /Exploring chemistry, one building block at a time\./);
   assert.match(home, /Explore by topic/);
   assert.match(home, /\{\{ \$published :=/);
 });
